@@ -1,0 +1,7 @@
+# Runtime dependency for syntax-aware code search and call tracing.
+# All other interviewer and web-server imports use Python's standard library.
+tree-sitter-language-pack==0.10.0
+tree-sitter==0.27.0
+tree-sitter-c-sharp==0.25.1
+tree-sitter-embedded-template==0.25.0
+tree-sitter-yaml==0.7.2

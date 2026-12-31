@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Interviewer Demo</title>
+  <style>
+    :root{--bg:#f4f6fa;--panel:rgba(255,255,255,.40);--field:rgba(255,255,255,.40);--fg:#1d2330;--mut:#3e4859;--line:rgba(45,62,91,.38);--acc:#2255cc;--ok:#1a7f45;--bad:#b3261e;--mid:#8a6100}
+    @media (prefers-color-scheme:dark){:root{--bg:#0e1118;--panel:rgba(12,18,30,.40);--field:rgba(7,13,25,.45);--fg:#f5f7fb;--mut:#d2d9e5;--line:rgba(226,235,250,.38);--acc:#8fb0ff;--ok:#5fd08a;--bad:#ff8a80;--mid:#f0c060}}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;isolation:isolate;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+    body::before{content:"";position:fixed;inset:-20px;background:url('/assets/mountains.png') center/cover no-repeat;filter:blur(12px);opacity:.70;pointer-events:none;z-index:0}
+    body>header,body>main{position:relative;z-index:1}
+    header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+    header h1{font-size:18px;margin:0 12px 0 0}
+    select,button,textarea,input{font:inherit;color:inherit}
+    select,textarea,input{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+    button{background:color-mix(in srgb,var(--acc) 72%,transparent);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+    button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+    button:disabled{opacity:.45;cursor:default}
+    main{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:16px;max-width:1400px;margin:0 auto;align-items:start}
+    .sidebar{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:5px}
+    .sidebar button{width:100%;text-align:left;background:transparent;color:var(--fg);padding:9px 11px}
+    .sidebar button.active{background:color-mix(in srgb,var(--acc) 72%,transparent);color:#fff}
+    .workspace{min-width:0}
+    .view[hidden]{display:none}
+    .overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+    .overview section{height:clamp(260px,42vh,420px);display:flex;flex-direction:column}
+    .overview section>div{flex:1;min-height:0;overflow:auto}
+    @media (max-width:800px){main{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow-x:auto}.sidebar button{white-space:nowrap;width:auto;flex:none}.overview{grid-template-columns:1fr}.overview section{height:260px}}
+    section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;min-width:0}
+    h2{font-size:15px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+    textarea{width:100%;min-height:76px;resize:vertical}
+    .mut{color:var(--mut);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+    .pill{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:1px 10px;font-size:12.5px;margin-right:6px}
+    .verified{color:var(--ok)}.contradicted,.Not{color:var(--bad)}.unverifiable,.unclear,.Inconclusive{color:var(--mid)}.Author{color:var(--mut)}
+    .gap{border-left:4px solid var(--line);padding:4px 10px;margin:8px 0}.gap.high{border-color:var(--bad)}.gap.medium{border-color:var(--mid)}.gap.low{border-color:var(--acc)}
+    .turn{border-top:1px solid var(--line);padding:8px 0}.turn b{display:block}
+    .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+    .hide{display:none}a{color:var(--acc)}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Interviewer</h1>
+    <label>Candidate <select id="cand"></select></label>
+    <label>Mode <select id="mode"><option value="copilot">Copilot (you ask)</option><option value="ai_only">AI only (system asks)</option></select></label>
+    <button id="start">Start interview</button>
+    <span class="mut" id="status">Pick a candidate and press Start.</span>
+    <span style="flex:1"></span>
+    <button class="ghost" id="finish" disabled>End and show report</button>
+    <a id="htmlLink" class="hide" target="_blank" href="/report.html">Open report page (download HTML or print to PDF)</a>
+  </header>
+  <main>
+    <nav class="sidebar" aria-label="Features">
+      <button type="button" class="active" data-view="interview" aria-current="page">Interview</button>
+      <button type="button" data-view="notes">Live notes</button>
+      <button type="button" data-view="ranking">Ranking</button>
+      <button type="button" data-view="search">Code search</button>
+      <button type="button" data-view="graph">Evidence graph</button>
+      <button type="button" data-view="evaluation">Evaluation</button>
+    </nav>
+    <div class="workspace">
+      <div class="view" data-panel="interview">
+        <div class="overview">
+          <section><h2>Coaching hints</h2><div id="coach" class="mut">Hints appear after the interview starts.</div></section>
+          <section><h2>Brief</h2><div id="brief" class="mut">Start an interview to see it.</div></section>
+        </div>
+        <section id="qsec" class="hide">
+          <h2>Question <span id="qno" class="mut"></span></h2>
+          <div class="mut" id="reason"></div>
+          <textarea id="qtext" placeholder="The suggested question appears here. Edit it, or type your own."></textarea>
+          <div class="row"><button id="ask">Ask this question</button><button class="ghost" id="resuggest">Suggest again</button><button class="ghost" id="challengeBtn">Use code-path challenge</button></div>
+        </section>
+        <section id="asec" class="hide">
+          <h2>Candidate's answer</h2>
+          <textarea id="atext" placeholder="Type or paste what the candidate says."></textarea>
+          <div class="row"><button id="answer">Submit answer</button></div>
+          <p id="feedback" class="mut"></p>
+        </section>
+        <section id="reportsec" class="hide"><h2>Final report</h2><div id="report"></div></section>
+        <section><h2>Conversation</h2><div id="log" class="mut">Nothing asked yet.</div></section>
+      </div>
+      <section class="view" data-panel="notes" hidden><h2>Live notes</h2><button class="ghost" id="notesBtn" disabled>Refresh notes</button><div id="notes" class="mut"></div></section>
+      <section class="view" data-panel="ranking" hidden><h2>Ranking of finished interviews</h2><button class="ghost" id="rankBtn">Rank finished interviews</button><div id="rank" class="mut">Finish two or more interviews to compare them. Code overlap between candidates is shown here.</div></section>
+      <section class="view" data-panel="search" hidden><h2>Code search and call trace</h2><select id="codeProject"></select><input id="codeQuery" placeholder="function or path"><button class="ghost" id="codeBtn" disabled>Search</button><div id="codeResults" class="mut">Start an interview first.</div></section>
+      <section class="view" data-panel="graph" hidden><h2>Claim to evidence graph</h2><div id="claimGraph" class="mut">Finish an interview to inspect claims and sources.</div></section>
+      <section class="view" data-panel="evaluation" hidden><h2>Evaluation dashboard</h2><button class="ghost" id="evaluationBtn">Load evaluation</button><div id="evaluation" class="mut">Saved scripted evaluation results.</div></section>
+    </div>
+  </main>
+  <script>
+    "use strict";
+    const $ = id => document.getElementById(id);
+    let mode = "copilot", asked = false;
+
+    function el(tag, text, cls) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+    function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+    async function call(path, body) {
+      const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+      const j = await r.json();
+      if (j.error) { $("status").textContent = "Error: " + j.error; throw new Error(j.error); }
+      return j;
+    }
+    function busy(t) { $("status").textContent = t; }
+    function selectView(view) {
+      document.querySelectorAll("[data-panel]").forEach(panel => { panel.hidden = panel.dataset.panel !== view; });
+      document.querySelectorAll(".sidebar button").forEach(button => {
+        const active = button.dataset.view === view;
+        button.classList.toggle("active", active);
+        if (active) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
+      });
+    }
+    document.querySelectorAll(".sidebar button").forEach(button => { button.onclick = () => selectView(button.dataset.view); });
+
+    async function init() {
+      const j = await call("/api/candidates");
+      const s = $("cand");
+      j.candidates.forEach(c => { const o = el("option", c); o.value = c; s.appendChild(o); });
+    }
+
+    function renderBrief(b) {
+      const d = clear($("brief"));
+      const projects = clear($("codeProject"));
+      d.appendChild(el("p", b.summary));
+      b.projects.forEach(p => {
+        if (p.repo) { const option = el("option", p.name); option.value = p.name; projects.appendChild(option); }
+        const box = el("div"); box.appendChild(el("b", p.name + (p.repo ? "" : " (no repository)")));
+        box.appendChild(el("div", p.overview, "mut"));
+        p.claims.forEach(c => { const l = el("div"); l.appendChild(el("span", c.status, "pill " + c.status)); l.appendChild(document.createTextNode(c.claim)); box.appendChild(l); });
+        d.appendChild(box); d.appendChild(el("hr"));
+      });
+    }
+
+    function renderCoach(c) {
+      const d = clear($("coach"));
+      d.appendChild(el("div", c.questions_left + " question(s) left. " + c.note, "mut"));
+      if (!c.gaps.length) d.appendChild(el("p", "Nothing important is left unproven."));
+      c.gaps.forEach(g => {
+        const b = el("div", undefined, "gap " + g.severity);
+        b.appendChild(el("div", g.unproven));
+        if (g.question) {
+          const q = el("div", "Try: " + g.question, "mut");
+          b.appendChild(q);
+          if (mode === "copilot") { const u = el("button", "Use this question"); u.className = "ghost"; u.onclick = () => { $("qtext").value = g.question; $("qsec").classList.remove("hide"); }; b.appendChild(u); }
+        }
+        d.appendChild(b);
+      });
+    }
+
+    function logTurn(q, a, fb) {
+      const log = $("log"); if (log.className.indexOf("mut") >= 0 && log.childNodes.length === 1 && log.textContent === "Nothing asked yet.") clear(log);
+      const t = el("div", undefined, "turn");
+      t.appendChild(el("b", "Q: " + q)); t.appendChild(el("div", "A: " + a));
+      if (fb) t.appendChild(el("div", fb.assessment, "mut"));
+      log.appendChild(t);
+    }
+
+    async function nextQuestion() {
+      const j = await call("/api/suggest", {});
+      $("qno").textContent = "(" + (j.state.asked + 1) + " of at most " + j.state.limit + ")";
+      if (j.suggestion.question === null) { busy("The system has no more questions: " + j.suggestion.reason); $("qsec").classList.add("hide"); $("asec").classList.add("hide"); await finish(); return; }
+      $("reason").textContent = "Why: " + j.suggestion.reason;
+      $("qtext").value = j.suggestion.question;
+      $("atext").value = "";
+      if (mode === "ai_only") { await askNow(); } else { $("qsec").classList.remove("hide"); $("asec").classList.add("hide"); busy("Ask the question, then type the answer."); }
+    }
+    async function askNow() {
+      const q = $("qtext").value.trim(); if (!q) return;
+      await call("/api/ask", {question: q}); asked = true;
+      $("asec").classList.remove("hide"); $("feedback").textContent = "Question: " + q; busy("Waiting for the candidate's answer.");
+      $("atext").focus();
+    }
+
+    $("start").onclick = async () => {
+      selectView("interview");
+      mode = $("mode").value; busy("Preparing (reads the repositories)...");
+      clear($("log")).textContent = "Nothing asked yet."; $("reportsec").classList.add("hide"); $("htmlLink").classList.add("hide");
+      const j = await call("/api/start", {candidate: $("cand").value, mode});
+      renderBrief(j.brief); $("finish").disabled = false; $("notesBtn").disabled = false;
+      $("codeBtn").disabled = false; clear($("claimGraph")).textContent = "Finish an interview to inspect claims and sources.";
+      renderCoach((await call("/api/coaching")).coaching);
+      await nextQuestion();
+    };
+    $("ask").onclick = askNow;
+    $("resuggest").onclick = async () => { if (!asked) await nextQuestion(); };
+    $("challengeBtn").onclick = async () => {
+      if (asked) return;
+      const item = (await call("/api/challenge")).challenge;
+      if (!item) { busy("No code-path challenge is available."); return; }
+      $("qtext").value = item.question; $("reason").textContent = "Why: " + item.reason;
+    };
+    $("answer").onclick = async () => {
+      const a = $("atext").value, q = $("qtext").value; busy("Judging the answer...");
+      const j = await call("/api/answer", {answer: a});
+      asked = false; logTurn(q, a, j.feedback); renderCoach(j.coaching);
+      $("feedback").textContent = j.feedback.assessment + (j.feedback.follow_up ? "  Follow-up idea: " + j.feedback.follow_up : "");
+      if (j.state.asked >= j.state.limit) { await finish(); return; }
+      await nextQuestion();
+    };
+    async function finish() {
+      selectView("interview");
+      const j = await call("/api/report"); busy("Interview ended.");
+      const d = clear($("report")); $("reportsec").classList.remove("hide"); $("htmlLink").classList.remove("hide");
+      const r = j.report;
+      const h = el("p"); h.appendChild(el("span", r.verdict, "pill " + r.verdict.split(" ")[0])); h.appendChild(document.createTextNode(r.summary)); d.appendChild(h);
+      const t = el("table");
+      Object.keys(r.skills).forEach(k => { const row = el("tr"); row.appendChild(el("td", k.replace("_", " "))); row.appendChild(el("td", r.skills[k].level ? r.skills[k].level + " of 4" : "not shown")); t.appendChild(row); });
+      r.job_fit.forEach(e => { const row = el("tr"); row.appendChild(el("td", e.requirement)); row.appendChild(el("td", e.level ? e.level + " of 4" : "no level")); t.appendChild(row); });
+      d.appendChild(t);
+      Object.keys(r.evidence_map || {}).forEach(n => { const m = r.evidence_map[n];
+        d.appendChild(el("p", n + ": the questions reached " + Math.round(m.coverage * 100) + "% of the original code; answers named parts of " + Math.round(m.answered * 100) + "%.", "mut"));
+        const b = el("div", undefined, "bar"); const i = el("i"); i.style.width = Math.round(m.coverage * 100) + "%"; b.appendChild(i); d.appendChild(b); });
+      const graph = clear($("claimGraph")), nodes = new Map((r.claim_graph?.nodes || []).map(n => [n.id, n]));
+      (r.claim_graph?.nodes || []).filter(n => n.type === "claim").forEach(n => {
+        const details = el("details"), summary = el("summary", n.project + ": " + n.label + " (" + n.status + ")");
+        details.appendChild(summary); details.appendChild(el("p", n.note || "", "mut"));
+        (r.claim_graph?.edges || []).filter(e => e.from === n.id).forEach(e => {
+          const target = nodes.get(e.to); if (target) details.appendChild(el("div", e.relation + ": " + target.label, "mut"));
+        }); graph.appendChild(details);
+      });
+      (r.consistency || []).forEach(c => graph.appendChild(el("p", c.text, "pill unclear")));
+      $("finish").disabled = true; $("qsec").classList.add("hide"); $("asec").classList.add("hide");
+    }
+    $("finish").onclick = finish;
+    $("notesBtn").onclick = async () => {
+      const n = (await call("/api/notes")).notes, d = clear($("notes"));
+      ["verified", "contradicted", "unclear"].forEach(k => (n[k] || []).forEach(x => { const l = el("div"); l.appendChild(el("span", k, "pill " + k)); l.appendChild(document.createTextNode(x.text)); d.appendChild(l); }));
+    };
+    $("rankBtn").onclick = async () => {
+      const j = (await call("/api/ranking")).ranking, d = clear($("rank"));
+      if (!j.ranking.length) { d.textContent = "No finished interviews yet."; return; }
+      j.ranking.forEach((r, i) => d.appendChild(el("p", (i + 1) + ". " + r.candidate + " - " + r.reason)));
+      (j.code_overlap || []).forEach(p => d.appendChild(el("p", "Code overlap: " + p.a + " / " + p.a_project +  " and " + p.b + " / " + p.b_project + ": " + Math.round(p.overlap * 100) + "% (" + p.level + ")", "pill unclear")));
+    };
+    $("codeBtn").onclick = async () => {
+      const current = (await call("/api/code-search", {project: $("codeProject").value, query: $("codeQuery").value}));
+      const d = clear($("codeResults")); d.appendChild(el("p", "Tree-sitter: " + current.status));
+      current.hits.forEach(h => { d.appendChild(el("b", h.name + " - " + h.path + ":" + h.line));
+        (current.traces[h.name] || []).forEach(c => d.appendChild(el("div", "calls " + c.name + " at line " + c.line, "mut"))); });
+    };
+    $("evaluationBtn").onclick = async () => {
+      const data = (await call("/api/evaluation")).evaluation, d = clear($("evaluation"));
+      if (!data.available) { d.textContent = data.message; return; }
+      d.appendChild(el("p", data.scenarios + " scripted scenarios; " + data.question_limit_pass + " within the ten-question limit. Average " + data.average_questions + " questions, " + data.average_seconds + " seconds."));
+      Object.keys(data.verdicts).forEach(k => d.appendChild(el("div", k + ": " + data.verdicts[k])));
+      const summaryTable = el("table"), header = el("tr"); ["Persona", "Author", "Not Author", "Inconclusive"].forEach(x => header.appendChild(el("th", x))); summaryTable.appendChild(header);
+      Object.entries(data.personas).forEach(([name, value]) => { const row = el("tr"); [name, value.verdicts.Author, value.verdicts["Not Author"],value.verdicts.Inconclusive].forEach(x => row.appendChild(el("td", String(x)))); summaryTable.appendChild(row); });
+      d.appendChild(summaryTable);
+      const details = el("details"), summary = el("summary", "Show all scenarios"); details.appendChild(summary);
+      const table = el("table"), head = el("tr"); ["Candidate", "Persona", "Mode", "Verdict", "Questions"].forEach(x => head.appendChild(el("th", x))); table.appendChild(head);
+      data.rows.forEach(r => { const row = el("tr"); [r.candidate, r.persona, r.mode, r.verdict, r.questions].forEach(x => row.appendChild(el("td", String(x)))); table.appendChild(row); });
+      details.appendChild(table); d.appendChild(details);
+    };
+    init();
+  </script>
+</body>
+</html>
