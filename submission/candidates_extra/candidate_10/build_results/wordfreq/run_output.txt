@@ -1,0 +1,11 @@
+test_apostrophes_stay (tests.test_counter.Counter) ... ok
+test_case_is_ignored (tests.test_counter.Counter) ... ok
+test_counts (tests.test_counter.Counter) ... ok
+test_empty (tests.test_counter.Counter) ... ok
+test_stop_words_can_be_kept (tests.test_counter.Counter) ... ok
+test_top_breaks_ties_by_word (tests.test_counter.Counter) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

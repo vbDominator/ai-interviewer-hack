@@ -258,14 +258,15 @@ def skill_levels(prep, dialogue, verdicts):
         l = min(l, 2)
         if l > (lvl or 0):
             lvl, drivers = 1, [t]
-        linked = [t for t in turns if good(t) and t["judgement"]["links"]]
-        if linked and (lvl or 0) < 2:
-            lvl, drivers = 2, linked
-        deep = [t for t in turns if t["kind"] in ("design", "extend") and t["judgement"]["links"] and (t["judgement"]["level"] or 0) >= 3]
-        if deep:
-            top = max(t["judgement"]["level"] for t in deep)
-            lvl, drivers = max(lvl or 0, top - (1 if top == 4 else 0)), deep
-        out["understanding"] = pack(lvl, drivers)
+    linked = [t for t in turns if good(t) and t["judgement"]["links"]]
+    if linked and (lvl or 0) < 2:
+        lvl, drivers = 2, linked
+    deep = [t for t in turns if t["kind"] in ("design", "extend") and t["judgement"]["links"] and
+            (t["judgement"]["level"] or 0) >= 3]
+    if deep:
+        top = max(t["judgement"]["level"] for t in deep)
+        lvl, drivers = max(lvl or 0, top - (1 if top == 4 else 0)), deep
+    out["understanding"] = pack(lvl, drivers)
 
     # design reasoning: answers to design and extension questions
     des = [t for t in turns if t["kind"] in ("design", "extend") and good(t) and t["judgement"]["level"]]

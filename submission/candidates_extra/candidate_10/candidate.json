@@ -1,0 +1,44 @@
+{
+  "id": "candidate_10",
+  "resume": {
+    "pdf": "resume.pdf",
+    "text": "resume.txt"
+  },
+  "job_description": "job_description.md",
+  "repos": [
+    {
+      "name": "ledgerlite",
+      "url": "https://gitforge.example/meera-pillai/ledgerlite",
+      "bundle": "repos/ledgerlite.bundle"
+    },
+    {
+      "name": "wordfreq",
+      "url": "https://gitforge.example/meera-pillai/wordfreq",
+      "bundle": "repos/wordfreq.bundle"
+    }
+  ],
+  "build_results": [
+    {
+      "repo": "ledgerlite",
+      "status": "success",
+      "environment": "Docker image python:3.12.7-slim-bookworm",
+      "build_command": "python -m compileall -q ledgerlite tests",
+      "build_exit_code": 0,
+      "build_log": "build_results/ledgerlite/build.log",
+      "run_command": "python -m unittest discover -s tests -t . -v",
+      "run_exit_code": 1,
+      "run_output": "build_results/ledgerlite/run_output.txt"
+    },
+    {
+      "repo": "wordfreq",
+      "status": "success",
+      "environment": "Docker image python:3.12.7-slim-bookworm",
+      "build_command": "python -m compileall -q wordfreq tests",
+      "build_exit_code": 0,
+      "build_log": "build_results/wordfreq/build.log",
+      "run_command": "python -m unittest discover -s tests -t . -v",
+      "run_exit_code": 0,
+      "run_output": "build_results/wordfreq/run_output.txt"
+    }
+  ]
+}

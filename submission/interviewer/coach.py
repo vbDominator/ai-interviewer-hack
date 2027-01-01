@@ -52,7 +52,7 @@ def coaching(prep, dialogue):
         mine = [t for t in turns if t["project"] == p.name and t["area"]]
         story = any(t["judgement"]["own_support"] == 2 or any(n["status"] == "verified" and "git blame" in n["text"] and "candidate wrote" in n["text"]
                                                               for n in t["judgement"]["notes"]) for t in mine)
-        flags = [x for x in p.flags if x in ("bulk_commit", "multi_author", "compressed_history", "dates_mismatch", author_person_mismatch")]
+        flags = [x for x in p.flags if x in ("bulk_commit", "multi_author", "compressed_history", "dates_mismatch", "author_person_mismatch")]
         contradicted = [c for c in p.claims if c["status"] == "contradicted"]
         # 1. flagged risks and contradicted claims that no question has covered
         musts = [s for s in dialogue.bank if s.get("must") and s["project"] == p.name and s["key"] not in dialogue.used]

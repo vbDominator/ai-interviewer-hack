@@ -156,8 +156,8 @@
       log.appendChild(t);
     }
 
-    async function nextQuestion() {
-      const j = await call("/api/suggest", {});
+    async function nextQuestion(again = false) {
+      const j = await call("/api/suggest", {again});
       $("qno").textContent = "(" + (j.state.asked + 1) + " of at most " + j.state.limit + ")";
       if (j.suggestion.question === null) { busy("The system has no more questions: " + j.suggestion.reason); $("qsec").classList.add("hide"); $("asec").classList.add("hide"); await finish(); return; }
       $("reason").textContent = "Why: " + j.suggestion.reason;
@@ -174,7 +174,7 @@
 
     $("start").onclick = async () => {
       selectView("interview");
-      mode = $("mode").value; busy("Preparing (reads the repositories)...");
+      mode = $("mode").value; asked = false; busy("Preparing (reads the repositories)...");
       clear($("log")).textContent = "Nothing asked yet."; $("reportsec").classList.add("hide"); $("htmlLink").classList.add("hide");
       const j = await call("/api/start", {candidate: $("cand").value, mode});
       renderBrief(j.brief); $("finish").disabled = false; $("notesBtn").disabled = false;
@@ -183,7 +183,7 @@
       await nextQuestion();
     };
     $("ask").onclick = askNow;
-    $("resuggest").onclick = async () => { if (!asked) await nextQuestion(); };
+    $("resuggest").onclick = async () => { if (!asked) await nextQuestion(true); };
     $("challengeBtn").onclick = async () => {
       if (asked) return;
       const item = (await call("/api/challenge")).challenge;

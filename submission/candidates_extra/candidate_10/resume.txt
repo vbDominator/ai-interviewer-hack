@@ -1,0 +1,26 @@
+Meera Pillai
+Kochi, Kerala | meera.pillai@mailbox.example | https://gitforge.example/meera-pillai
+
+EDUCATION
+B.Tech in Computer Science and Engineering, Lakeview College of Engineering, Kochi (2023 - 2027)
+Sixth semester. CGPA 8.1 / 10.
+
+SKILLS
+Languages: Python, SQL, Bash
+Tools: Git, SQLite, Linux command line
+
+PROJECTS
+ledgerlite - bank statement summary tool (Feb 2026 - Mar 2026)
+https://gitforge.example/meera-pillai/ledgerlite
+- Built the complete tool from scratch: the CSV parser, the category rules, the monthly report, the sqlite cache and the command line.
+- Stored all money as integer paise instead of floats.
+- Wrote 30 unittest tests.
+
+wordfreq - word counter (Jul 2025)
+https://gitforge.example/meera-pillai/wordfreq
+- Python command-line tool that counts the words in a text file and prints the most common ones, skipping stop words.
+- Fixed a bug where words with the same count were printed in a different order on every run.
+- Wrote 6 unittest tests.
+
+ACTIVITIES
+- Member of the college coding club.

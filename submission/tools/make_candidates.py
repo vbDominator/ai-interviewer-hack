@@ -243,7 +243,7 @@ def main(out_root, only=None):
         "Trained a model that predicts the category of a transaction with 94% accuracy."]), meera, spaced, meera)
 
     candidate(out_root, "candidate_12", resume_text(), meera, spaced, meera, build_cmd="python -m demo")
-    candidate(out_root, "candidate_13", resume_text(), lambda i: NICK, spaced, lambda i: NICK)
+    candidate(out_root, "candidate_13", resume_text(), lambda i: NICK, spaced, meera)
     candidate(out_root, "candidate_14", resume_text(second_link_only=True), meera, spaced, meera)
     candidate(out_root, "candidate_15", resume_text(), meera, lambda i: datetime.datetime(2026, 3, 22, 22, 10), meera,
               ledger_squash=lambda files: {"README.md": files["README.md"] + "\nExit code 2 means some rows were bad.\n"})

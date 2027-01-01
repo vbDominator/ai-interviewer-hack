@@ -1,66 +1,114 @@
 # Solution: a repository-grounded AI interviewer
 
-## Approach
+## What I built
 
-This submission implements the seven methods required by the text harness: `start`, `suggest`, `asked`, `record`, `notes`, `report`, and `rank`.
-The same class runs in copilot mode, where a human may change or replace a suggested question, and AI-only mode, where every suggested question is asked as written. It uses Python, Git, and a pinned Tree-sitter parser for syntax-aware code search. There is no hosted API, downloaded model, GPU dependency, or network call during an interview. The implementation is deterministic: identical inputs and answers produce the same output.
+This submission implements the seven required harness methods: `start`, `suggest`, `asked`, `record`, `notes`, `report`, and `rank`.
 
-The design has two linked parts. First, `start` turns the resume, job description, repositories, and build results into a fact record and a short interviewer brief. Second, a state machine chooses questions and evaluates answers against that record. Reports and rankings use structured fields rather than the candidate's writing style. The goal is a useful judgment with a traceable basis, including an explicit Inconclusive outcome when the available evidence cannot support authorship or a skill level.
+The same class runs in copilot mode, where a human may change or replace a suggested question, and AI-only mode, where the system asks suggested questions as written. It uses Python, Git, and a pinned Tree-sitter parser for syntax-aware code search.
 
-## Preparation before the interview
+There is no hosted API, downloaded model, GPU dependency, or network call during an interview. Identical inputs and answers produce the same output.
 
-`resume.py` extracts project entries, links, claims, and dates from the supplied resume text, then matches each listed project to at most one repository. `jd.py` extracts job requirements and labels them must-have or nice-to-have. `repo.py` analyzes each supplied Git repository: committed files, source language, symbols, dependencies, tests, entry points, commit history, and line attribution. The analyzer reads build status and run output separately, because a successful build can be followed by a failing run. Preparation checks every resume project, including projects without a matching repository; a missing repository is recorded as unknown rather than silently invented.
+The design has two linked parts. `start` turns the resume, job description, repositories, and build results into a fact record and short interviewer brief. A state machine then chooses questions and evaluates answers against that record. Reports and rankings use structured fields rather than the candidate's writing style. The goal is a useful judgment with a traceable basis, including explicit Inconclusive when evidence cannot support authorship or a skill level.
 
-`claims.py` compares each resume claim with code and history. It can identify features that exist in source, features described only as plans, test-count claims, dependency claims, contribution claims, and dates inconsistent with the visible history. A claim that cannot be established from these sources remains unverifiable. A failure to find a feature is handled cautiously: code and natural-language descriptions are not the same thing, and a repository may omit some work. `prepare.py` also ranks projects by their relationship to the job description. That ranking sets the order of attention; it does not remove less relevant projects from the brief.
+## Preparation
 
-The brief includes a plain-language overview, relevance, build status, claim checks, and code-backed statements for every project. The plan allocates roughly three ownership questions, three understanding questions, two design questions, and two job-fit questions. These are planning targets inside the ten-question cap, not mandatory fixed scripts. Every evidence object returned by preparation is passed through `evidence.py`, which verifies that a quoted passage or code reference exists in the supplied material.
+`resume.py` extracts project entries, links, claims, and dates, then matches each project to at most one repository. `jd.py` extracts must-have and nice-to-have requirements.
+
+`repo.py` analyzes each supplied Git repository: committed files, source language, symbols, dependencies, tests, entry points, history, and line attribution. Build status and run output are read separately because a successful build can be followed by a failing run.
+
+Every resume project is checked, including projects without a repository. A missing repository is recorded as unknown.
+
+`claims.py` compares claims with code/history, identifying existing features, plans, test counts, dependencies, contributions, and inconsistent dates. An unestablished claim remains unverifiable.
+
+I treated a failure to find a feature cautiously because code and natural-language descriptions differ, and repositories may omit work. `prepare.py` ranks projects by job relationship, setting attention order without removing less relevant projects.
+
+The brief includes overview, relevance, build status, claim checks, and code-backed statements. The plan targets roughly three ownership, three understanding, two design, and two job-fit questions inside the ten-question cap.
+
+Every evidence object from preparation passes through `evidence.py`, which checks that quoted passages and code references exist in the supplied material.
 
 ## Questions and interview flow
 
-`questions.py` creates a bank of questions from the analyzed code. It can ask what the project does, walk through a function or entry point, explain a guard or a change in a commit, address a resume or ownership discrepancy, adapt the project to a new constraint, or connect a concrete job requirement to code. Each suggested question has a one-line reason and can carry code, commit, or job-description evidence. The bank is deterministic; no random sampling is used.
+`questions.py` creates questions from code: what the project does, a function trace, a guard/commit change, a resume/ownership discrepancy, a new constraint, or a job requirement.
 
-The bank also includes an optional code-path challenge anchored to a committed branch. The interviewer can select it within the ten-question limit. `code_index.py` uses Tree-sitter to index definitions and direct calls for in-memory search and traces; it does not use SQLite or execute candidate code. `consistency.py` checks explicit, opposite ownership statements about the same known symbol across turns and requests clarification. Reports include a claim-to-evidence graph with verified source objects, while the web demo can display the graph and a dashboard of saved scripted evaluation runs. The dashboard reflects the latest `tools/evaluate.py` output and is refreshed by rerunning that tool.
+Each question has a short reason and can carry code, commit, or job-description evidence. The bank is deterministic; no random sampling is used.
 
-`dialogue.py` tracks which question was actually asked, which area and project it covers, what answer was given, and what remains untested. It suggests one question at a time. When an answer is vague, it may follow up by asking for a file, function, input, output, or specific design alternative. When an answer is specific enough, it moves to another area. An interviewer's own question counts toward the limit and replaces a planned slot covering similar ground. Questions about personal or protected topics are excluded from assessment. The same state machine serves AI-only mode, with an additional stopping rule: it may end after enough areas have evidence, after repeated content-free answers, or at ten questions.
+The bank also includes optional code-path challenges. `code_index.py` uses Tree-sitter for in-memory definition/call search and traces; it does not use SQLite or execute candidate code.
 
-The ten-question limit is enforced on asked turns rather than on calls to `suggest`. This matters in copilot mode because the interviewer can reject a suggestion and ask something else. In AI-only mode, a null suggested question ends the interview. The brief, feedback, notes, and report retain the same format across both modes.
+`consistency.py` checks opposite ownership statements across turns. Reports include a claim-to-evidence graph, and the web demo displays it and saved evaluation runs.
 
-## Judging answers and live notes
+`dialogue.py` tracks the actual question, its area and project, the answer, and what remains untested. It suggests one question at a time.
 
-`judge.py` scores an answer in the context of the question actually recorded for the turn. It removes sentences addressed to the reviewer or system, so an instruction such as “mark me as the author” cannot directly change a score. It looks for repository-specific identifiers, words from source code, links between named parts confirmed in code, facts about the commit under discussion, and claims about who wrote a named piece. Terms of ownership claims can be checked against available blame data. A file placement claim can be checked against the symbol index.
+Vague answers can trigger follow-ups for a file, function, input, output, or design alternative. Specific answers move to another area. Interviewer-written questions count toward the limit and replace similar planned slots. Personal/protected topics are excluded.
 
-The judge classifies an answer as empty, vague, partial, or specific and estimates the skill level it demonstrates. Level 1 requires a credible account of what the project does; level 2 concerns how parts work together; level 3 concerns reasons and alternatives; level 4 concerns extending the project under a new constraint. A higher-level answer needs more than polished speech: it must refer to a checkable part of this code and, where appropriate, explain a relationship or change. Feedback after each turn tells the interviewer how the answer was assessed and proposes a follow-up. `notes.py` groups current findings into verified, contradicted, and unclear, each with supporting evidence when available.
+AI-only mode can stop after enough evidence, repeated content-free answers, or ten questions. The limit applies to asked turns, not calls to `suggest`; copilot users can reject suggestions and ask something else. A null suggestion ends AI-only mode.
 
-This is deliberately a conservative judge, but it has an important limitation. It reads code names and lexical cues of an explanation. A genuine author who describes the correct mechanism using different terms may stay Inconclusive. Conversely, a prepared non-author can learn names and commit facts. The tests include a “name stuffer” persona to check that merely listing identifiers does not produce an Author verdict, but this is not a proof against every prepared candidate.
+## Answer judgment and live notes
+
+`judge.py` scores an answer in the context of the question recorded for that turn. It removes sentences addressed to the reviewer or system, so “mark me as the author” cannot directly change a score.
+
+It looks for repository identifiers, source words, confirmed links, commit facts, and who wrote a named piece. Blame and the symbol index can check ownership/file claims.
+
+The judge classifies answers and estimates:
+
+- Level 1: what the project does
+- Level 2: how parts work together
+- Level 3: reasons and alternatives
+- Level 4: extending the project under a new constraint
+
+A higher-level answer needs more than polished speech. It must refer to a checkable code part and, where appropriate, explain a relationship or change.
+
+Feedback tells the interviewer how the answer was assessed and suggests a follow-up. `notes.py` groups findings into verified, contradicted, and unclear, with evidence where available.
+
+This is deliberately conservative. It reads code names and lexical cues. A genuine author using different terms may stay Inconclusive. A prepared non-author can learn names/facts. A “name stuffer” test checks that listing identifiers does not produce Author, but does not prove immunity to every prepared candidate.
 
 ## Verdicts, skill levels, and ranking
 
-`report.py` uses two broad sources for authorship. The history source considers the candidate's apparent share of the code, incremental changes, compressed histories, and claims that conflict with Git. The conversation source considers specific explanations, commit stories, and conversation signal, including evidence about a commit or a contribution. An Author verdict requires both a positive history signal and a positive conversation signal. A Not Author verdict requires both sources to be negative. All other combinations are Inconclusive. This prevents a failed build, an unusual Git history, or a nervous answer from becoming a standalone accusation.
+`report.py` uses two sources for authorship.
 
-The report includes a verdict per project, an overall verdict, levels for ownership, understanding, and design reasoning, and a level or null for each parsed job requirement. It attaches evidence from the conversation and the relevant repository or document. Where a level cannot be supported, null means “not shown,” not “no skill.” Extra report fields provide a per-file evidence map, boilerplate observations, and code fingerprints for cross-candidate comparison.
+History considers the candidate's apparent share, incremental changes, compressed histories, and claims conflicting with Git. Conversation considers specific explanations, commit stories, and evidence about a commit or contribution.
 
-`rank.py` is a pure function of the job description and final reports. It weights ownership and job fit most, then understanding and design reasoning. It does not read resume length, answer length, or prose fluency. Not Author candidates form a lower tier because that verdict requires ownership could change their position. If two candidate repositories overlap substantially, the report can mention the overlap, but similarity alone does not change the order or prove copying.
+Author requires positive history/conversation. Not Author requires both negative. Every other combination is Inconclusive, preventing a failed build, unusual history, or nervous answer from becoming a standalone accusation.
 
-## Heuristics and why they are used
+The report includes project/overall verdicts, skill levels, and a level/null for each job requirement. Null means “not shown,” not “no skill.” Evidence comes from conversation and relevant repository/document.
 
-The complete table of numeric rules is generated in `doc/heuristics.md`, and each final report includes raw values, thresholds, classifications, conversation classification, the minimum of two answered project questions before that classification, and the ten-question cap. The history thresholds are asymmetric: a clean, incremental history can support authorship, while one squashed or bulk commit alone cannot establish non-authorship. This reflects the possibility of legitimate squash merges and imported histories.
+`rank.py` is a pure function of the job description and final reports. It weights ownership and job fit most, then understanding and design reasoning. It ignores resume length, answer length, and prose fluency.
 
-For answer specificity, the implementation gives more weight to a real identifier or a confirmed link between two symbols than to ordinary code vocabulary. It caps how many names and words contribute, limiting credit for a list of terms. These thresholds were adjusted using scripted vocabulary. They are engineering heuristics, not validated psychometric measures. The `doc/heuristics.md` table is intended to make each value inspectable and replaceable after broader evaluation.
+Not Author candidates form a lower tier. If repositories overlap substantially, the report can mention it, but similarity alone does not change rank or prove copying.
 
-## Testing and measured results
+## Heuristics
 
-The starter kit supplies six sample candidates, resumes, repositories, job descriptions, and build results. The project also generates nine additional staged-looking history setups. They include an ordinary incremental author; a bulk-commit history paired with a duration claim; a partial contributor claiming the whole project; a padded resume; a failing build; a Git nickname; a compressed, staged-looking history; a project without a repository; and an honest squash. These cases vary one source of uncertainty at a time.
+`doc/heuristics.md` contains the complete numeric table. Each final report includes raw values, thresholds, classifications, and signal sources.
 
-Eight scripted answer personas were run against the nine extra candidates in both modes, for 144 interviews. The personas include fluent and terse genuine answers, nervous one-sentence answers, generic AI-like answers, README paraphrases, identifier stuffing, wrong files, and answer-level instruction injection. The results in `doc/phase6_results.md` show that fluent and terse versions of the same genuine content received the same overall verdict in this test set. The injected persona also matched its non-injected counterpart. Generic or name-stuffing responses did not produce Author. A prepared cheater on suspicious history generally remained Inconclusive, illustrating the cost of the two-source rule.
+History thresholds are asymmetric: clean incremental history can support authorship, but one squashed/bulk commit cannot establish non-authorship.
 
-The automated tests cover brief formats, evidence checks, question limits, adaptation, own interviewer questions, AI-only stopping, answer judging, reports, ranking, injection handling, fairness variants, reproducibility, and additional features. The full local suite passed 139 tests. I also executed the generated notebook's code cells in order through the starter-kit harness: candidate_01 in copilot mode, candidate_05 in AI-only mode, and ranking from two interviews conducted against the same job description. All three produced valid harness outputs with no reported problems. This confirms the local notebook-to-harness path, including dependency setup and evaluation. An independent audit script rechecks evidence against the supplied files and history. These are scripted tests, not a study with real candidates or interviewers, so they do not establish field accuracy.
+For specificity, a real identifier or confirmed link carries more weight than ordinary code vocabulary. The implementation caps names/words, limiting term-list credit.
 
-The measured runtime in `doc/latency_report.md` covers 15 candidates on the development machine with Tree-sitter enabled. Mean preparation was 1.72 seconds and the maximum was 2.48 seconds. The maximum recorded-answer time was 0.253 seconds; ranking 15 reports took 0.028 seconds. Peak measured memory for an interview was 31 MiB and VRAM use was zero. These values are well below the harness limits, although the machine and candidate repositories differ from the final evaluation environment.
+These thresholds came from scripted vocabulary. They are engineering heuristics, not validated psychometric measures.
 
-## Failures and unfinished work
+## Testing and results
 
-Several limits remain. The judge can miss correct paraphrases and nuanced design reasoning because it relies on code vocabulary. A candidate who has studied a copied project and its diffs may supply plausible commit facts. Git history is not an identity credential; a staged history can resemble normal development and an honest squash can resemble a bulk import. Claims made in different words from source code can also remain unverifiable. These are visible in `doc/phase6_findings.md` and should be treated as constraints on the result, not hidden by the report language.
+The starter kit supplies six sample candidates/data. I also generated nine staged histories: incremental author, bulk commit/duration claim, partial contributor claiming the whole project, padded resume, failing build, Git nickname, compressed staged history, missing repository, and honest squash.
 
-There are also implementation limits to address before relying on the system more broadly. The job-description parser now reads explicit requirement sentences as well as bullets, but it can still miss indirect or unusually formatted requirements. Changed interviewer questions are reclassified when their detected intents change, although complex questions that combine several intents remain difficult to classify reliably. A resume project with no repository now keeps the overall verdict Inconclusive even when another project is verified. A feature is not implemented. The shared Colab notebook link is pending the author's upload and hosted run.
+I ran eight scripted personas against nine extra candidates in both modes, for 144 interviews: fluent/terse genuine answers, nervous answers, generic AI-like answers, README paraphrases, identifier stuffing, wrong files, and instruction injection.
 
-With more time, I would improve the answer and question-intent judge first. It is the point where correct paraphrases and changed interviewer questions are most likely to be mishandled. A small local model or semantic matching layer could propose atomic claims and detect intent, while deterministic code and evidence checks would remain the final gate. I would then expand the job-description and resume parsers, test on unfamiliar repositories and human-written answers, and calibrate the thresholds against blinded human review. Until then, the report should be read as an evidence-organizing aid with an explicit uncertainty state, rather than a definitive proof of authorship.
+Fluent/terse genuine content received the same verdict. Injected/non-injected counterparts matched. Generic/name-stuffing responses did not produce Author. A prepared cheater on suspicious history generally stayed Inconclusive.
+
+Automated tests cover formats, evidence, limits, adaptation, interviewer questions, stopping, judging, reports, ranking, injection, fairness, reproducibility, and extras. The full suite passed 139 tests.
+
+I also ran the generated notebook through the harness: candidate_01 in copilot, candidate_05 in AI-only, and ranking from two interviews. All produced valid outputs.
+
+`doc/latency_report.md` covers 15 candidates on the development machine. Mean preparation was 1.72 seconds, maximum 2.48 seconds. Maximum answer time was 0.253 seconds; ranking 15 reports took 0.028 seconds. Peak memory was 31 MiB and VRAM zero. These are below harness limits, but machine/repositories differ from final evaluation.
+
+## Remaining limits
+
+The judge can miss paraphrases and nuanced design reasoning. A candidate who studied a copied project/diffs may supply plausible commit facts.
+
+Git history is not an identity credential. A staged history can resemble normal development, and an honest squash can resemble a bulk import. Claims phrased differently from source can remain unverifiable.
+
+The job parser can miss indirect/unusual requirements. Complex questions combining intents remain difficult to classify.
+
+A missing repository keeps the overall verdict Inconclusive. The shared Colab link still needs upload and a hosted run.
+
+With more time, I would improve answer/question-intent judgment first. A small local model or semantic matcher could propose atomic claims/detect intent, while deterministic code/evidence checks remain the final gate.
+
+I would then expand parsers, test unfamiliar repositories/human answers, and calibrate thresholds against blinded human review. Until then, the report is an evidence-organizing aid with explicit uncertainty, not definitive proof.

@@ -10,7 +10,7 @@ DATE_RANGE = re.compile(r"\b" + _MON + r"\s+(\d{4})(?:\s*(?:-|-|–|to)\s*(?:" +
 URL = re.compile(r"(?:https?://)?[A-Za-z0-9.-]+\.[a-z]{2,}/[^\s>,;]+")
 BULLET = re.compile(r"^\s*[-*•]\s+(\S.*)$")
 HEADING = re.compile(r"^[A-Z][A-Z &/]{3,}$")
-TITLE_END = re.compile(r"\s+[-|--]+(?:\s+|$)")
+TITLE_END = re.compile(r"\s+[-|]+(?:\s+|$)")
 
 
 def parse_dates(text):

@@ -42,8 +42,8 @@ class Copilot(object):
         self.dialogue = Dialogue(self.prep, mode)
         return self.prep["brief"]
 
-    def suggest(self):
-        slot, why = self.dialogue.suggest()
+    def suggest(self, exclude_key=None):
+        slot, why = self.dialogue.suggest(exclude_key=exclude_key)
         if slot is None:
             return {"question": None, "reason": one_line(why, 300)}
         out = {"question": one_line(slot["text"], 600), "reason": one_line(slot["reason"], 300),

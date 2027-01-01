@@ -1,0 +1,60 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << /Font << /F1 4 0 R >> >> >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1245 >>
+stream
+BT /F1 10 Tf 40 780 Td 12 TL
+(Meera Pillai) Tj T*
+(Kochi, Kerala | meera.pillai@mailbox.example | https://gitforge.example/meera-pillai) Tj T*
+() Tj T*
+(EDUCATION) Tj T*
+(B.Tech in Computer Science and Engineering, Lakeview College of Engineering, Kochi \(2023 - 2027\)) Tj T*
+(Sixth semester. CGPA 8.1 / 10.) Tj T*
+() Tj T*
+(SKILLS) Tj T*
+(Languages: Python, SQL, Bash) Tj T*
+(Tools: Git, SQLite, Linux command line) Tj T*
+() Tj T*
+(PROJECTS) Tj T*
+(ledgerlite - bank statement summary tool \(Feb 2026 - Mar 2026\)) Tj T*
+(https://gitforge.example/meera-pillai/ledgerlite) Tj T*
+(- Built the complete tool from scratch: the CSV parser, the category rules, the monthly report, the sqlite cac) Tj T*
+(- Stored all money as integer paise instead of floats.) Tj T*
+(- Wrote 30 unittest tests.) Tj T*
+() Tj T*
+(wordfreq - word counter \(Jul 2025\)) Tj T*
+(https://gitforge.example/meera-pillai/wordfreq) Tj T*
+(- Python command-line tool that counts the words in a text file and prints the most common ones, skipping stop) Tj T*
+(- Fixed a bug where words with the same count were printed in a different order on every run.) Tj T*
+(- Wrote 6 unittest tests.) Tj T*
+() Tj T*
+(ACTIVITIES) Tj T*
+(- Member of the college coding club.) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1608
+%%EOF

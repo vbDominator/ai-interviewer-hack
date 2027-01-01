@@ -1,0 +1,44 @@
+test_bad_rows_give_exit_code_two_but_good_rows_count (tests.test_cli.Cli) ... line 4: Invalid isoformat string: 'oops'
+ok
+test_db_makes_a_rerun_safe (tests.test_cli.Cli) ... ok
+test_json_output_is_stable (tests.test_cli.Cli) ... ok
+test_table_output (tests.test_cli.Cli) ... ok
+test_bad_rows_are_collected_with_line_numbers (tests.test_parser.ReadRows) ... ok
+test_header_is_skipped (tests.test_parser.ReadRows) ... ok
+test_line_numbers_are_kept_on_good_rows (tests.test_parser.ReadRows) ... ok
+test_extra_digits_are_cut_not_rounded (tests.test_parser.ToPaise) ... ok
+test_negative (tests.test_parser.ToPaise) ... ok
+test_no_float_error (tests.test_parser.ToPaise) ... ok
+test_one_decimal_digit (tests.test_parser.ToPaise) ... ok
+test_rejects_empty (tests.test_parser.ToPaise) ... ok
+test_rejects_text (tests.test_parser.ToPaise) ... ok
+test_whole_and_decimal (tests.test_parser.ToPaise) ... ok
+test_categories_are_sorted (tests.test_report.Monthly) ... ok
+test_format_negative (tests.test_report.Monthly) ... ok
+test_format_small (tests.test_report.Monthly) ... ERROR
+test_months_are_sorted (tests.test_report.Monthly) ... ok
+test_totals_per_month_and_category (tests.test_report.Monthly) ... ok
+test_default_list_is_copied (tests.test_rules.Rules) ... ok
+test_default_rules (tests.test_rules.Rules) ... ok
+test_first_matching_rule_wins (tests.test_rules.Rules) ... ok
+test_order_decides (tests.test_rules.Rules) ... ok
+test_rule_without_a_category_is_rejected (tests.test_rules.Rules) ... ok
+test_rules_from_a_file (tests.test_rules.Rules) ... ok
+test_unknown_is_other (tests.test_rules.Rules) ... ok
+test_hash_of_nth_identical_row_is_stable (tests.test_store.Store) ... ok
+test_moved_lines_are_not_new_rows (tests.test_store.Store) ... ok
+test_running_the_same_file_twice_adds_nothing (tests.test_store.Store) ... ok
+test_two_identical_rows_in_one_file_are_both_kept (tests.test_store.Store) ... ok
+
+======================================================================
+ERROR: test_format_small (tests.test_report.Monthly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\ai-interviewer-hack\AI-interviewer-starter-kit\starter-kit\candidates\candidate_10\_work\ledgerlite\tests\test_report.py", line 30, in test_format_small
+    self.asertEqual(format_paise(5), "0.05")
+AttributeError: 'Monthly' object has no attribute 'asertEqual'
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.594s
+
+FAILED (errors=1)

@@ -98,10 +98,9 @@ def build_notes(prep, dialogue):
         unclear.append({"text": "No question yet about %s." % name, "evidence": []})
     for t in dialogue.turns:
         if t.get("label") in ("vague", "empty") and t["kind"] != "off_topic":
-            q = None
-            j = t.get("judgement")
+            q = _first_words(t.get("answer", ""))
             unclear.append({"text": "Turn %d: the answer had no checkable content about the code (%s)." % (t["turn"], t["area"] or "no area"),
-                            "evidence": checker.clean([ev.answer(t["turn"], x) for x in _first_words(t.get("answer", "")) if x])})
+                            "evidence": checker.clean([ev.answer(t["turn"], q)]) if q else []})
 
     def dedupe(items):
         seen, out = set(), []

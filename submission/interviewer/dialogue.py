@@ -175,10 +175,10 @@ class Dialogue(object):
                 "text": text, "reason": why, "evidence": last.get("evidence", []), "droppable": False,
                 "is_follow_up": True, "level": last.get("level")}
 
-    def _next_bank_slot(self):
+    def _next_bank_slot(self, exclude_key=None):
         n = len(self.turns)
         uncovered = self._uncovered_areas()
-        candidates = [s for s in self.bank if s["key"] not in self.used]
+        candidates = [s for s in self.bank if s["key"] not in self.used and s["key"] != exclude_key]
         candidates = [s for s in candidates if not (s["droppable"] and self.area_clear(s["area"]))]
         if not candidates:
             return None
@@ -202,7 +202,7 @@ class Dialogue(object):
                 return pref[0]
         return candidates[0]
 
-    def suggest(self):
+    def suggest(self, exclude_key=None):
         n = len(self.turns)
         if n >= LIMIT:
             return None, "The limit of %d questions is reached." % LIMIT
@@ -210,7 +210,7 @@ class Dialogue(object):
             stop, why = self.enough_evidence()
             if stop:
                 return None, why
-        slot = self._follow_up() or self._next_bank_slot()
+        slot = (None if exclude_key else self._follow_up()) or self._next_bank_slot(exclude_key)
         if slot is None:
             return None, "No further question is needed: every planned question has been asked."
         self.pending = slot

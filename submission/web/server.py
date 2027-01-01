@@ -116,7 +116,10 @@ def api(method, path, body):
             "traces": {d["name"]: index.trace(d["name"]) for d in hits[:3]},
         }
     if path == "/api/suggest":
-        s = c.suggest()
+        exclude_key = None
+        if body.get("again") and c.dialogue.pending:
+            exclude_key = c.dialogue.pending["key"]
+        s = c.suggest(exclude_key=exclude_key)
         if s["question"] is None:
             S.ended = True
         return 200, {"suggestion": s, "state": _state()}
