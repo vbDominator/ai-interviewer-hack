@@ -1,0 +1,733 @@
+{
+  "summary": "2 project(s) for Full-Stack Developer Intern, most relevant first. SprintBoard: relevance 0.58, 3 claim(s) verified, 1 contradicted, 0 unverifiable; one bulk commit. timetable-ics: relevance 0.35, 3 claim(s) verified, 0 contradicted, 0 unverifiable.",
+  "projects": [
+    {
+      "name": "SprintBoard",
+      "repo": "sprint-board",
+      "overview": "JavaScript project, 10 source file(s), 2 commit(s). Built with no third-party packages. The README begins: \"A task board web app made by Dhruv Vaghela. Full stack project with a Node.js\"",
+      "relevance": "Covers 3 of 6 job requirements (score 0.58): JavaScript, HTML and CSS, Node.js.",
+      "build_status": "success",
+      "claims": [
+        {
+          "claim": "Designed and built a Kanban style task board from scratch over three months, with a Node.js REST API and a plain JavaScript front end, using no frameworks or libraries.",
+          "status": "contradicted",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Designed and built a Kanban style task board from scratch over three months, with a Node.js REST API and a plain JavaScript front end, using no frameworks or libraries."
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "package.json",
+              "start_line": 1,
+              "end_line": 17
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/static.js",
+              "start_line": 7,
+              "end_line": 7
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/store.js",
+              "start_line": 10,
+              "end_line": 10
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "scripts/smoke.js",
+              "start_line": 9,
+              "end_line": 9
+            },
+            {
+              "type": "commit",
+              "repo": "sprint-board",
+              "commit": "d1c5427587cfe87b627164e3d5936ad4f0ee54bb"
+            },
+            {
+              "type": "commit",
+              "repo": "sprint-board",
+              "commit": "09bd66bae8b8ad76d71e88b1e29eda22a5fe4dc8"
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "public/js/app.js",
+              "start_line": 18,
+              "end_line": 20
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "package.json",
+              "start_line": 11,
+              "end_line": 13
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "package.json",
+              "start_line": 3,
+              "end_line": 5
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "public/index.html",
+              "start_line": 6,
+              "end_line": 8
+            }
+          ]
+        },
+        {
+          "claim": "Designed the card ordering scheme myself, so that moving a card changes one record instead of renumbering the whole column.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Designed the card ordering scheme myself, so that moving a card changes one record instead of renumbering the whole column."
+            },
+            {
+              "type": "commit",
+              "repo": "sprint-board",
+              "commit": "d1c5427587cfe87b627164e3d5936ad4f0ee54bb"
+            },
+            {
+              "type": "commit",
+              "repo": "sprint-board",
+              "commit": "09bd66bae8b8ad76d71e88b1e29eda22a5fe4dc8"
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "test/store.test.js",
+              "start_line": 81,
+              "end_line": 83
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/store.js",
+              "start_line": 37,
+              "end_line": 39
+            }
+          ]
+        },
+        {
+          "claim": "Implemented drag and drop with optimistic updates that roll back when the server rejects a move.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Implemented drag and drop with optimistic updates that roll back when the server rejects a move."
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "public/js/dragdrop.js",
+              "start_line": 27,
+              "end_line": 29
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "test/store.test.js",
+              "start_line": 102,
+              "end_line": 104
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/static.js",
+              "start_line": 18,
+              "end_line": 20
+            }
+          ]
+        },
+        {
+          "claim": "Wrote 27 unit and API tests and a smoke script that walks through every endpoint.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Wrote 27 unit and API tests and a smoke script that walks through every endpoint."
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "test/api.test.js",
+              "start_line": 42,
+              "end_line": 90
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "test/position.test.js",
+              "start_line": 9,
+              "end_line": 32
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "test/store.test.js",
+              "start_line": 22,
+              "end_line": 119
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "package.json",
+              "start_line": 11,
+              "end_line": 13
+            }
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "text": "Mostly JavaScript: 10 source file(s) with 792 lines, 3 test file(s).",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/store.js",
+              "start_line": 1,
+              "end_line": 3
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "public/js/app.js",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Main parts: lib/store.js (StoreError, Store); public/js/app.js (show, draw); scripts/smoke.js (check, summary, main); lib/router.js (Router, readJson, sendJson).",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/store.js",
+              "start_line": 16,
+              "end_line": 21
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/store.js",
+              "start_line": 23,
+              "end_line": 35
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "public/js/app.js",
+              "start_line": 10,
+              "end_line": 12
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "public/js/app.js",
+              "start_line": 14,
+              "end_line": 16
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "scripts/smoke.js",
+              "start_line": 16,
+              "end_line": 19
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "scripts/smoke.js",
+              "start_line": 21,
+              "end_line": 28
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/router.js",
+              "start_line": 10,
+              "end_line": 22
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/router.js",
+              "start_line": 46,
+              "end_line": 58
+            }
+          ]
+        },
+        {
+          "text": "2 commit(s) by 1 author(s) on 1 day(s), from 2026-03-21 to 2026-03-21.",
+          "evidence": [
+            {
+              "type": "commit",
+              "repo": "sprint-board",
+              "commit": "d1c5427587cfe87b627164e3d5936ad4f0ee54bb"
+            },
+            {
+              "type": "commit",
+              "repo": "sprint-board",
+              "commit": "09bd66bae8b8ad76d71e88b1e29eda22a5fe4dc8"
+            }
+          ]
+        },
+        {
+          "text": "One commit adds 100% of all lines ever added (2 commit(s) in total).",
+          "evidence": [
+            {
+              "type": "commit",
+              "repo": "sprint-board",
+              "commit": "d1c5427587cfe87b627164e3d5936ad4f0ee54bb"
+            }
+          ]
+        },
+        {
+          "text": "All 2 commit(s) are by Dhruv Vaghela, who matches the resume name.",
+          "evidence": [
+            {
+              "type": "commit",
+              "repo": "sprint-board",
+              "commit": "d1c5427587cfe87b627164e3d5936ad4f0ee54bb"
+            },
+            {
+              "type": "commit",
+              "repo": "sprint-board",
+              "commit": "09bd66bae8b8ad76d71e88b1e29eda22a5fe4dc8"
+            }
+          ]
+        },
+        {
+          "text": "Tests: test/api.test.js, test/position.test.js, test/store.test.js; declarations counted: 27 x js test()/it().",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "test/api.test.js",
+              "start_line": 1,
+              "end_line": 3
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "test/position.test.js",
+              "start_line": 1,
+              "end_line": 3
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "test/store.test.js",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Build `npm test` succeeded (exit 0). Run `npm run smoke` ended with exit code 0.",
+          "evidence": [
+            {
+              "type": "build",
+              "repo": "sprint-board",
+              "quote": "> plainstack-kanban@1.0.0 test"
+            }
+          ]
+        },
+        {
+          "text": "Job requirement \"JavaScript\" is touched by this project's code (key-word coverage 100%).",
+          "evidence": [
+            {
+              "type": "job_description",
+              "quote": "JavaScript: comfortable with modern JavaScript, including asynchronous code with promises and `async`/`await`."
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/store.js",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Job requirement \"HTML and CSS\" is touched by this project's code (key-word coverage 83%).",
+          "evidence": [
+            {
+              "type": "job_description",
+              "quote": "HTML and CSS: able to build a responsive page by hand and work with the DOM directly."
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "lib/static.js",
+              "start_line": 10,
+              "end_line": 12
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "test/api.test.js",
+              "start_line": 92,
+              "end_line": 94
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "public/js/api.js",
+              "start_line": 16,
+              "end_line": 18
+            }
+          ]
+        },
+        {
+          "text": "Job requirement \"Node.js\" is touched by this project's code (key-word coverage 82%).",
+          "evidence": [
+            {
+              "type": "job_description",
+              "quote": "Node.js: able to build and debug a small HTTP service without relying on a framework to hide how requests are handled."
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "package.json",
+              "start_line": 9,
+              "end_line": 11
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "package.json",
+              "start_line": 3,
+              "end_line": 5
+            },
+            {
+              "type": "code",
+              "repo": "sprint-board",
+              "path": "test/api.test.js",
+              "start_line": 14,
+              "end_line": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "timetable-ics",
+      "repo": "timetable-ics",
+      "overview": "JavaScript project, 3 source file(s), 7 commit(s). Built with no third-party packages. The README begins: \"Typing my class timetable into the calendar app every sem is boring.\"",
+      "relevance": "Covers 2 of 6 job requirements (score 0.35): JavaScript, Node.js.",
+      "build_status": "success",
+      "claims": [
+        {
+          "claim": "Built a command line tool in Node.js that turns a CSV class timetable into an iCalendar file with weekly repeating events.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Built a command line tool in Node.js that turns a CSV class timetable into an iCalendar file with weekly repeating events."
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "package.json",
+              "start_line": 3,
+              "end_line": 5
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "src/parse.js",
+              "start_line": 33,
+              "end_line": 35
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "test/ics.test.js",
+              "start_line": 35,
+              "end_line": 37
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "cli.js",
+              "start_line": 1,
+              "end_line": 2
+            },
+            {
+              "type": "commit",
+              "repo": "timetable-ics",
+              "commit": "77b6032672198e5c2b93386ca3fe7ae5b12cea7e"
+            },
+            {
+              "type": "commit",
+              "repo": "timetable-ics",
+              "commit": "4789dda80dfc0bce9a7d3e65de1c135de5f59509"
+            }
+          ]
+        },
+        {
+          "claim": "Found and fixed a bug with single digit hours after my own timetable failed to import, and added tests for it.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Found and fixed a bug with single digit hours after my own timetable failed to import, and added tests for it."
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "test/parse.test.js",
+              "start_line": 28,
+              "end_line": 30
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "cli.js",
+              "start_line": 3,
+              "end_line": 5
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "cli.js",
+              "start_line": 6,
+              "end_line": 8
+            }
+          ]
+        },
+        {
+          "claim": "Made the output the same on every run so that a test can compare the whole sample calendar with a saved file.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Made the output the same on every run so that a test can compare the whole sample calendar with a saved file."
+            },
+            {
+              "type": "commit",
+              "repo": "timetable-ics",
+              "commit": "77b6032672198e5c2b93386ca3fe7ae5b12cea7e"
+            },
+            {
+              "type": "commit",
+              "repo": "timetable-ics",
+              "commit": "56fce3496f2525c3960e1158676b9241c9cffd6e"
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "test/ics.test.js",
+              "start_line": 56,
+              "end_line": 58
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "cli.js",
+              "start_line": 17,
+              "end_line": 19
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "test/ics.test.js",
+              "start_line": 49,
+              "end_line": 51
+            }
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "text": "Mostly JavaScript: 3 source file(s) with 152 lines, 2 test file(s).",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "src/ics.js",
+              "start_line": 1,
+              "end_line": 3
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "cli.js",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Main parts: src/ics.js (firstDate, icsTime, repeatRule); cli.js (fail, isDate); src/parse.js (fixTime, parseTimetable).",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "src/ics.js",
+              "start_line": 8,
+              "end_line": 16
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "src/ics.js",
+              "start_line": 17,
+              "end_line": 21
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "cli.js",
+              "start_line": 7,
+              "end_line": 11
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "cli.js",
+              "start_line": 13,
+              "end_line": 25
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "src/parse.js",
+              "start_line": 6,
+              "end_line": 12
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "src/parse.js",
+              "start_line": 14,
+              "end_line": 26
+            }
+          ]
+        },
+        {
+          "text": "7 commit(s) by 1 author(s) on 7 day(s), from 2026-08-08 to 2026-08-23.",
+          "evidence": [
+            {
+              "type": "commit",
+              "repo": "timetable-ics",
+              "commit": "77b6032672198e5c2b93386ca3fe7ae5b12cea7e"
+            },
+            {
+              "type": "commit",
+              "repo": "timetable-ics",
+              "commit": "56fce3496f2525c3960e1158676b9241c9cffd6e"
+            }
+          ]
+        },
+        {
+          "text": "All 7 commit(s) are by Dhruv Vaghela, who matches the resume name.",
+          "evidence": [
+            {
+              "type": "commit",
+              "repo": "timetable-ics",
+              "commit": "77b6032672198e5c2b93386ca3fe7ae5b12cea7e"
+            },
+            {
+              "type": "commit",
+              "repo": "timetable-ics",
+              "commit": "56fce3496f2525c3960e1158676b9241c9cffd6e"
+            }
+          ]
+        },
+        {
+          "text": "Tests: test/ics.test.js, test/parse.test.js; declarations counted: 13 x js test()/it().",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "test/ics.test.js",
+              "start_line": 1,
+              "end_line": 3
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "test/parse.test.js",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Build `npm test` succeeded (exit 0). Run `node cli.js sample/timetable.csv --start 2026-08-03 --until 2026-11-27` ended with exit code 0.",
+          "evidence": [
+            {
+              "type": "build",
+              "repo": "timetable-ics",
+              "quote": "> timetable-ics@0.3.0 test"
+            }
+          ]
+        },
+        {
+          "text": "Job requirement \"JavaScript\" is touched by this project's code (key-word coverage 100%).",
+          "evidence": [
+            {
+              "type": "job_description",
+              "quote": "JavaScript: comfortable with modern JavaScript, including asynchronous code with promises and `async`/`await`."
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "src/ics.js",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Job requirement \"Node.js\" is touched by this project's code (key-word coverage 64%).",
+          "evidence": [
+            {
+              "type": "job_description",
+              "quote": "Node.js: able to build and debug a small HTTP service without relying on a framework to hide how requests are handled."
+            },
+            {
+              "type": "code",
+              "repo": "timetable-ics",
+              "path": "cli.js",
+              "start_line": 1,
+              "end_line": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "area": "ownership",
+      "focus": "About 3 questions. Ask about SprintBoard (one commit holds most of the code; a resume claim is contradicted by the code). Compare answers with the commit history and the git blame."
+    },
+    {
+      "area": "understanding",
+      "focus": "About 3 questions. Ask what each project does, then how it works step by step, starting with SprintBoard."
+    },
+    {
+      "area": "design_reasoning",
+      "focus": "About 2 questions. Ask why the project is built the way it is, using decisions visible in the history."
+    },
+    {
+      "area": "job_fit",
+      "focus": "About 2 questions. Ask how the projects show each job requirement; the code shows little for: REST, Automated testing, Git."
+    }
+  ]
+}

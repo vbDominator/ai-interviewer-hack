@@ -1,0 +1,40 @@
+{
+  "start_seconds": 2.250535,
+  "methods": {
+    "start": {
+      "count": 1,
+      "mean_seconds": 2.250535,
+      "max_seconds": 2.250535
+    },
+    "suggest": {
+      "count": 3,
+      "mean_seconds": 0.00034,
+      "max_seconds": 0.00039
+    },
+    "asked": {
+      "count": 3,
+      "mean_seconds": 0.000185,
+      "max_seconds": 0.000225
+    },
+    "record": {
+      "count": 3,
+      "mean_seconds": 0.022058,
+      "max_seconds": 0.061995
+    },
+    "notes": {
+      "count": 3,
+      "mean_seconds": 0.001797,
+      "max_seconds": 0.001975
+    },
+    "report": {
+      "count": 1,
+      "mean_seconds": 0.135467,
+      "max_seconds": 0.135467
+    }
+  },
+  "limits": {
+    "start_seconds": 600,
+    "other_seconds": 20
+  },
+  "violations": []
+}

@@ -1,0 +1,753 @@
+{
+  "summary": "2 project(s) for Data Engineer Intern, most relevant first. selfchat: relevance 0.30, 3 claim(s) verified, 0 contradicted, 0 unverifiable. Tlawng Raft: relevance 0.13, 4 claim(s) verified, 0 contradicted, 0 unverifiable.",
+  "projects": [
+    {
+      "name": "selfchat",
+      "repo": "selfchat",
+      "overview": "Python project, 10 source file(s), 13 commit(s). Built with no third-party packages. The README begins: \"Notes for the terminal, like the chat with yourself on your phone.\"",
+      "relevance": "Covers 2 of 6 job requirements (score 0.30): Python, Data quality.",
+      "build_status": "success",
+      "claims": [
+        {
+          "claim": "Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only the standard library.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only the standard library."
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/cli.py",
+              "start_line": 123,
+              "end_line": 125
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/repl.py",
+              "start_line": 12,
+              "end_line": 14
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "demo.py",
+              "start_line": 44,
+              "end_line": 46
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/export.py",
+              "start_line": 7,
+              "end_line": 9
+            },
+            {
+              "type": "commit",
+              "repo": "selfchat",
+              "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+            },
+            {
+              "type": "commit",
+              "repo": "selfchat",
+              "commit": "e81881a246ec3480e9fa0aff05b3c58ddc0ba4ee"
+            }
+          ]
+        },
+        {
+          "claim": "Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damage older notes.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damage older notes."
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/store.py",
+              "start_line": 49,
+              "end_line": 51
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/cli.py",
+              "start_line": 85,
+              "end_line": 87
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/cli.py",
+              "start_line": 94,
+              "end_line": 96
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "tests/test_timefmt.py",
+              "start_line": 28,
+              "end_line": 30
+            },
+            {
+              "type": "commit",
+              "repo": "selfchat",
+              "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+            },
+            {
+              "type": "commit",
+              "repo": "selfchat",
+              "commit": "34e38f6453b7d02323938faf8392b1ba73fa648b"
+            }
+          ]
+        },
+        {
+          "claim": "Wrote 61 unittest tests and added a Markdown export.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Wrote 61 unittest tests and added a Markdown export."
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "tests/test_cli.py",
+              "start_line": 25,
+              "end_line": 100
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "tests/test_export.py",
+              "start_line": 8,
+              "end_line": 30
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "tests/test_message.py",
+              "start_line": 7,
+              "end_line": 25
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "tests/test_repl.py",
+              "start_line": 30,
+              "end_line": 62
+            },
+            {
+              "type": "build",
+              "repo": "selfchat",
+              "quote": "Ran 61 tests in 0.051s"
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/cli.py",
+              "start_line": 4,
+              "end_line": 6
+            },
+            {
+              "type": "commit",
+              "repo": "selfchat",
+              "commit": "86ac9408bdfb41bc9011626cbbdc5f2544db8885"
+            }
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "text": "Mostly Python: 10 source file(s) with 599 lines, 8 test file(s).",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/store.py",
+              "start_line": 1,
+              "end_line": 3
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/cli.py",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Main parts: selfchat/store.py (default_path, Store); selfchat/cli.py (cmd_say, cmd_log, cmd_tags); selfchat/repl.py (format_message, _number, run_command); demo.py (run, demo).",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/store.py",
+              "start_line": 30,
+              "end_line": 32
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/store.py",
+              "start_line": 35,
+              "end_line": 47
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/cli.py",
+              "start_line": 11,
+              "end_line": 14
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/cli.py",
+              "start_line": 17,
+              "end_line": 29
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/repl.py",
+              "start_line": 24,
+              "end_line": 29
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/repl.py",
+              "start_line": 32,
+              "end_line": 37
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "demo.py",
+              "start_line": 25,
+              "end_line": 28
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "demo.py",
+              "start_line": 31,
+              "end_line": 43
+            }
+          ]
+        },
+        {
+          "text": "13 commit(s) by 1 author(s) on 13 day(s), from 2026-08-08 to 2026-09-13.",
+          "evidence": [
+            {
+              "type": "commit",
+              "repo": "selfchat",
+              "commit": "bbde3d70be5b83fb300ba8b5b4f02e8a8fd9705b"
+            },
+            {
+              "type": "commit",
+              "repo": "selfchat",
+              "commit": "de4755f0e023042a73b2ab6f94eaf4485bfc33f3"
+            }
+          ]
+        },
+        {
+          "text": "All 13 commit(s) are by Lalrinpuii Chhangte, who matches the resume name.",
+          "evidence": [
+            {
+              "type": "commit",
+              "repo": "selfchat",
+              "commit": "bbde3d70be5b83fb300ba8b5b4f02e8a8fd9705b"
+            },
+            {
+              "type": "commit",
+              "repo": "selfchat",
+              "commit": "de4755f0e023042a73b2ab6f94eaf4485bfc33f3"
+            }
+          ]
+        },
+        {
+          "text": "Tests: tests/__init__.py, tests/test_cli.py, tests/test_export.py; declarations counted: 61 x python def test_.",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "tests/test_cli.py",
+              "start_line": 1,
+              "end_line": 3
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "tests/test_export.py",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Build `python -m compileall selfchat tests demo.py` succeeded (exit 0). Run `python -m unittest discover -s tests -t . -v && python demo.py` ended with exit code 0.",
+          "evidence": [
+            {
+              "type": "build",
+              "repo": "selfchat",
+              "quote": "Listing 'selfchat'..."
+            }
+          ]
+        },
+        {
+          "text": "Job requirement \"Python\" is touched by this project's code (key-word coverage 100%).",
+          "evidence": [
+            {
+              "type": "job_description",
+              "quote": "Python: you can write clear, tested scripts that read, transform and write data files such as CSV and JSON."
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/store.py",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Job requirement \"Data quality\" is touched by this project's code (key-word coverage 52%).",
+          "evidence": [
+            {
+              "type": "job_description",
+              "quote": "Data quality: you can design checks for missing values, duplicates and wrong types, and decide what should happen when a check fails."
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/message.py",
+              "start_line": 29,
+              "end_line": 31
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/repl.py",
+              "start_line": 81,
+              "end_line": 83
+            },
+            {
+              "type": "code",
+              "repo": "selfchat",
+              "path": "selfchat/store.py",
+              "start_line": 82,
+              "end_line": 84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tlawng Raft",
+      "repo": "tlawng-raft",
+      "overview": "JavaScript project, 11 source file(s), 21 commit(s). Built with no third-party packages. The README begins: \"A small browser game. You steer a bamboo raft down the Tlawng river,\"",
+      "relevance": "Covers 0 of 6 job requirements (score 0.13).",
+      "build_status": "success",
+      "claims": [
+        {
+          "claim": "Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files."
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "package.json",
+              "start_line": 1,
+              "end_line": 12
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "scripts/check.js",
+              "start_line": 7,
+              "end_line": 7
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "scripts/headless.js",
+              "start_line": 14,
+              "end_line": 14
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "src/main.js",
+              "start_line": 1,
+              "end_line": 1
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "index.html",
+              "start_line": 10,
+              "end_line": 12
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "index.html",
+              "start_line": 12,
+              "end_line": 14
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "src/main.js",
+              "start_line": 1,
+              "end_line": 2
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "scripts/check.js",
+              "start_line": 17,
+              "end_line": 19
+            }
+          ]
+        },
+        {
+          "claim": "Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed from its number.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed from its number."
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "scripts/headless.js",
+              "start_line": 106,
+              "end_line": 107
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "test/rng.test.js",
+              "start_line": 4,
+              "end_line": 6
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "test/storage.test.js",
+              "start_line": 16,
+              "end_line": 18
+            },
+            {
+              "type": "commit",
+              "repo": "tlawng-raft",
+              "commit": "93eaf3ebf22010b9a55265a2e268a76d0644818d"
+            }
+          ]
+        },
+        {
+          "claim": "Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, which I used to tune the difficulty.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, which I used to tune the difficulty."
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "test/collide.test.js",
+              "start_line": 5,
+              "end_line": 35
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "test/rng.test.js",
+              "start_line": 5,
+              "end_line": 35
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "test/spawner.test.js",
+              "start_line": 18,
+              "end_line": 83
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "test/storage.test.js",
+              "start_line": 13,
+              "end_line": 31
+            },
+            {
+              "type": "build",
+              "repo": "tlawng-raft",
+              "quote": "# tests 30"
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "package.json",
+              "start_line": 8,
+              "end_line": 10
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "index.html",
+              "start_line": 10,
+              "end_line": 12
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "style.css",
+              "start_line": 16,
+              "end_line": 18
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "scripts/headless.js",
+              "start_line": 74,
+              "end_line": 76
+            },
+            {
+              "type": "commit",
+              "repo": "tlawng-raft",
+              "commit": "7fca27589f04a566822875d17da8e35ccf317892"
+            }
+          ]
+        },
+        {
+          "claim": "Added pause, touch controls for phones and a best score that is kept in the browser.",
+          "status": "verified",
+          "evidence": [
+            {
+              "type": "resume",
+              "quote": "Added pause, touch controls for phones and a best score that is kept in the browser."
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "src/storage.js",
+              "start_line": 16,
+              "end_line": 18
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "index.html",
+              "start_line": 11,
+              "end_line": 13
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "style.css",
+              "start_line": 16,
+              "end_line": 18
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "style.css",
+              "start_line": 17,
+              "end_line": 19
+            },
+            {
+              "type": "commit",
+              "repo": "tlawng-raft",
+              "commit": "dc8e4104770881875cfac94ea712edaf965a8fd7"
+            },
+            {
+              "type": "commit",
+              "repo": "tlawng-raft",
+              "commit": "3498f8280c6dc034e371919e6136cbbfe43ad89f"
+            }
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "text": "Mostly JavaScript: 11 source file(s) with 734 lines, 5 test file(s).",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "src/render.js",
+              "start_line": 1,
+              "end_line": 3
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "scripts/headless.js",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Main parts: src/render.js (drawWater, drawRock, drawLog); scripts/headless.js (atArrival, openings, botKeys); src/world.js (createWorld, addRow, riverSpeed); src/spawner.js (clamp, takeSome, makeLogRow).",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "src/render.js",
+              "start_line": 8,
+              "end_line": 20
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "src/render.js",
+              "start_line": 33,
+              "end_line": 43
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "scripts/headless.js",
+              "start_line": 22,
+              "end_line": 31
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "scripts/headless.js",
+              "start_line": 32,
+              "end_line": 43
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "src/world.js",
+              "start_line": 13,
+              "end_line": 25
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "src/world.js",
+              "start_line": 32,
+              "end_line": 41
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "src/spawner.js",
+              "start_line": 13,
+              "end_line": 17
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "src/spawner.js",
+              "start_line": 18,
+              "end_line": 30
+            }
+          ]
+        },
+        {
+          "text": "21 commit(s) by 1 author(s) on 20 day(s), from 2026-01-10 to 2026-03-15.",
+          "evidence": [
+            {
+              "type": "commit",
+              "repo": "tlawng-raft",
+              "commit": "0edc2860628037213207cbe4a64028ae7cb0a388"
+            },
+            {
+              "type": "commit",
+              "repo": "tlawng-raft",
+              "commit": "5736559900fb341f11ff06d8d20437dc2bf963ff"
+            }
+          ]
+        },
+        {
+          "text": "All 21 commit(s) are by Lalrinpuii Chhangte, who matches the resume name.",
+          "evidence": [
+            {
+              "type": "commit",
+              "repo": "tlawng-raft",
+              "commit": "0edc2860628037213207cbe4a64028ae7cb0a388"
+            },
+            {
+              "type": "commit",
+              "repo": "tlawng-raft",
+              "commit": "5736559900fb341f11ff06d8d20437dc2bf963ff"
+            }
+          ]
+        },
+        {
+          "text": "Tests: test/collide.test.js, test/rng.test.js, test/spawner.test.js; declarations counted: 30 x js test()/it(), 30 x run/check(name, ...).",
+          "evidence": [
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "test/collide.test.js",
+              "start_line": 1,
+              "end_line": 3
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "test/rng.test.js",
+              "start_line": 1,
+              "end_line": 3
+            },
+            {
+              "type": "code",
+              "repo": "tlawng-raft",
+              "path": "test/spawner.test.js",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ]
+        },
+        {
+          "text": "Build `npm run check` succeeded (exit 0). Run `npm test && npm run headless` ended with exit code 0.",
+          "evidence": [
+            {
+              "type": "build",
+              "repo": "tlawng-raft",
+              "quote": "> tlawng-raft@1.0.0 check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "area": "ownership",
+      "focus": "About 3 questions. Ask which parts of each project the candidate wrote and in what order, and compare with the commit history."
+    },
+    {
+      "area": "understanding",
+      "focus": "About 3 questions. Ask what each project does, then how it works step by step, starting with selfchat."
+    },
+    {
+      "area": "design_reasoning",
+      "focus": "About 2 questions. Ask why decisions were made in selfchat, for example \"make it a package, argparse instead of reading sys.argv by hand\" (commit cc04d94)."
+    },
+    {
+      "area": "job_fit",
+      "focus": "About 2 questions. Ask how the projects show each job requirement; the code shows little for: SQL, ETL pipelines, Experience with a relational, Experience with scheduling or."
+    }
+  ]
+}

@@ -1,0 +1,2431 @@
+{
+  "verdict": "Inconclusive",
+  "evidence": [
+    {
+      "type": "commit",
+      "repo": "sprint-board",
+      "commit": "d1c5427587cfe87b627164e3d5936ad4f0ee54bb"
+    },
+    {
+      "type": "answer",
+      "turn": 1,
+      "quote": "Placeholder answer 1. Replace this with what the"
+    },
+    {
+      "type": "answer",
+      "turn": 2,
+      "quote": "Placeholder answer 2. Replace this with what the"
+    },
+    {
+      "type": "commit",
+      "repo": "timetable-ics",
+      "commit": "77b6032672198e5c2b93386ca3fe7ae5b12cea7e"
+    }
+  ],
+  "summary": "Verdict: Inconclusive. 3 question(s) were asked. SprintBoard: Inconclusive. History negative (-2.25): wrote 100% of the lines at HEAD, but the history is not incremental; 100% of all lines arrive in one commit (2 commits in total); the resume says the work took far longer than the history shows; the resume says the candidate built it all; git blame says otherwise. Conversation neutral (0.00): no answers about this project. timetable-ics: Inconclusive. History positive (1.00): wrote 100% of the lines at HEAD. Conversation none (0.00): no answers about this project. Resume claims contradicted by the code: SprintBoard: no third-party dependency found in manifests or imports; claims about 90 days of work, the commits.... Design reasoning has no level: it was not asked about. 6 of 6 job requirements have no level (not covered well enough in the interview, not a finding against the candidate). Inconclusive means the evidence was not enough. It is not a finding against the candidate.",
+  "projects": [
+    {
+      "name": "SprintBoard",
+      "repo": "sprint-board",
+      "verdict": "Inconclusive",
+      "evidence": [
+        {
+          "type": "commit",
+          "repo": "sprint-board",
+          "commit": "d1c5427587cfe87b627164e3d5936ad4f0ee54bb"
+        },
+        {
+          "type": "answer",
+          "turn": 1,
+          "quote": "Placeholder answer 1. Replace this with what the"
+        },
+        {
+          "type": "answer",
+          "turn": 2,
+          "quote": "Placeholder answer 2. Replace this with what the"
+        }
+      ]
+    },
+    {
+      "name": "timetable-ics",
+      "repo": "timetable-ics",
+      "verdict": "Inconclusive",
+      "evidence": [
+        {
+          "type": "commit",
+          "repo": "timetable-ics",
+          "commit": "77b6032672198e5c2b93386ca3fe7ae5b12cea7e"
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "ownership": {
+      "level": 1,
+      "evidence": [
+        {
+          "type": "answer",
+          "turn": 2,
+          "quote": "Placeholder answer 2. Replace this with what the"
+        },
+        {
+          "type": "commit",
+          "repo": "sprint-board",
+          "commit": "09bd66bae8b8ad76d71e88b1e29eda22a5fe4dc8"
+        }
+      ]
+    },
+    "understanding": {
+      "level": 1,
+      "evidence": [
+        {
+          "type": "answer",
+          "turn": 1,
+          "quote": "Placeholder answer 1. Replace this with what the"
+        },
+        {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "README.md",
+          "start_line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    "design_reasoning": {
+      "level": null,
+      "evidence": []
+    }
+  },
+  "job_fit": [
+    {
+      "requirement": "JavaScript: comfortable with modern JavaScript, including asynchronous code with promises and `async`/`await`.",
+      "level": null,
+      "evidence": [
+        {
+          "type": "job_description",
+          "quote": "JavaScript: comfortable with modern JavaScript, including asynchronous code with promises and `async`/`await`."
+        },
+        {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "lib/store.js",
+          "start_line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "requirement": "Node.js: able to build and debug a small HTTP service without relying on a framework to hide how requests are handled.",
+      "level": null,
+      "evidence": [
+        {
+          "type": "job_description",
+          "quote": "Node.js: able to build and debug a small HTTP service without relying on a framework to hide how requests are handled."
+        },
+        {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "package.json",
+          "start_line": 9,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "requirement": "HTML and CSS: able to build a responsive page by hand and work with the DOM directly.",
+      "level": null,
+      "evidence": [
+        {
+          "type": "job_description",
+          "quote": "HTML and CSS: able to build a responsive page by hand and work with the DOM directly."
+        },
+        {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "lib/static.js",
+          "start_line": 10,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "requirement": "REST: able to design JSON endpoints with sensible methods, status codes and input validation.",
+      "level": null,
+      "evidence": [
+        {
+          "type": "job_description",
+          "quote": "REST: able to design JSON endpoints with sensible methods, status codes and input validation."
+        }
+      ]
+    },
+    {
+      "requirement": "Automated testing: experience writing unit tests or API tests for your own code.",
+      "level": null,
+      "evidence": [
+        {
+          "type": "job_description",
+          "quote": "Automated testing: experience writing unit tests or API tests for your own code."
+        }
+      ]
+    },
+    {
+      "requirement": "Git: a history of small, meaningful commits and clear commit messages.",
+      "level": null,
+      "evidence": [
+        {
+          "type": "job_description",
+          "quote": "Git: a history of small, meaningful commits and clear commit messages."
+        }
+      ]
+    }
+  ],
+  "heuristics": [
+    {
+      "name": "Share of added lines held by the biggest commit in sprint-board",
+      "raw_value": 0.997,
+      "threshold": 0.5,
+      "verdict": "bulk commit",
+      "source": "judgement: a single commit that adds half of all lines is how pasted code usually appears; genuine work seldom looks like this"
+    },
+    {
+      "name": "Share of added lines held by the biggest commit in timetable-ics",
+      "raw_value": 0.206,
+      "threshold": 0.5,
+      "verdict": "no bulk commit",
+      "source": "judgement: a single commit that adds half of all lines is how pasted code usually appears; genuine work seldom looks like this"
+    },
+    {
+      "name": "Key-word coverage of requirement \"JavaScript\" in sprint-board",
+      "raw_value": 1.0,
+      "threshold": 0.5,
+      "verdict": "touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"Node.js\" in sprint-board",
+      "raw_value": 0.818,
+      "threshold": 0.5,
+      "verdict": "touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"HTML and CSS\" in sprint-board",
+      "raw_value": 0.829,
+      "threshold": 0.5,
+      "verdict": "touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"REST\" in sprint-board",
+      "raw_value": 0.2,
+      "threshold": 0.5,
+      "verdict": "not touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"Automated testing\" in sprint-board",
+      "raw_value": 0.471,
+      "threshold": 0.5,
+      "verdict": "not touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"Git\" in sprint-board",
+      "raw_value": 0.16,
+      "threshold": 0.5,
+      "verdict": "not touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"JavaScript\" in timetable-ics",
+      "raw_value": 1.0,
+      "threshold": 0.5,
+      "verdict": "touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"Node.js\" in timetable-ics",
+      "raw_value": 0.636,
+      "threshold": 0.5,
+      "verdict": "touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"HTML and CSS\" in timetable-ics",
+      "raw_value": 0.0,
+      "threshold": 0.5,
+      "verdict": "not touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"REST\" in timetable-ics",
+      "raw_value": 0.04,
+      "threshold": 0.5,
+      "verdict": "not touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"Automated testing\" in timetable-ics",
+      "raw_value": 0.357,
+      "threshold": 0.5,
+      "verdict": "not touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Key-word coverage of requirement \"Git\" in timetable-ics",
+      "raw_value": 0.08,
+      "threshold": 0.5,
+      "verdict": "not touched",
+      "source": "judgement: at least half of the requirement's key words found in the project's code"
+    },
+    {
+      "name": "Claim check 'no_deps' for SprintBoard",
+      "raw_value": "no third-party dependency found in manifests or imports; claims about 90 days of work, the commits span 0.0 days (2 commits on 1 day(s)); candidate wrote 100%...",
+      "threshold": 0.6,
+      "verdict": "contradicted",
+      "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+    },
+    {
+      "name": "Claim check 'duration' for SprintBoard",
+      "raw_value": "no third-party dependency found in manifests or imports; claims about 90 days of work, the commits span 0.0 days (2 commits on 1 day(s)); candidate wrote 100%...",
+      "threshold": 0.25,
+      "verdict": "contradicted",
+      "source": "claim says 'over D days'; a commit span under a quarter of D is treated as contradicting it"
+    },
+    {
+      "name": "Claim check 'sole' for SprintBoard",
+      "raw_value": "no third-party dependency found in manifests or imports; claims about 90 days of work, the commits span 0.0 days (2 commits on 1 day(s)); candidate wrote 100%...",
+      "threshold": 0.5,
+      "verdict": "contradicted",
+      "source": "claim of building it all; under half of the lines blamed on the candidate contradicts it"
+    },
+    {
+      "name": "Claim check 'keywords' for SprintBoard",
+      "raw_value": "no third-party dependency found in manifests or imports; claims about 90 days of work, the commits span 0.0 days (2 commits on 1 day(s)); candidate wrote 100%...",
+      "threshold": 0.6,
+      "verdict": "contradicted",
+      "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+    },
+    {
+      "name": "Claim check 'sole' for SprintBoard",
+      "raw_value": "candidate wrote 100% of the lines at HEAD; key words found in code (57% of 7)",
+      "threshold": 0.5,
+      "verdict": "verified",
+      "source": "claim of building it all; under half of the lines blamed on the candidate contradicts it"
+    },
+    {
+      "name": "Claim check 'keywords' for SprintBoard",
+      "raw_value": "candidate wrote 100% of the lines at HEAD; key words found in code (57% of 7)",
+      "threshold": 0.6,
+      "verdict": "verified",
+      "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+    },
+    {
+      "name": "Claim check 'keywords' for SprintBoard",
+      "raw_value": "key words found in code (67% of 9)",
+      "threshold": 0.6,
+      "verdict": "verified",
+      "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+    },
+    {
+      "name": "Claim check 'test_count' for SprintBoard",
+      "raw_value": "27 test declarations found (js test()/it()); key words found in code (50% of 4)",
+      "threshold": 0.75,
+      "verdict": "verified",
+      "source": "claim says N tests; fewer than 75% of N found is a mismatch beyond counting noise (parametrised tests, helper styles)"
+    },
+    {
+      "name": "Claim check 'keywords' for SprintBoard",
+      "raw_value": "27 test declarations found (js test()/it()); key words found in code (50% of 4)",
+      "threshold": 0.6,
+      "verdict": "verified",
+      "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+    },
+    {
+      "name": "Claim check 'keywords' for timetable-ics",
+      "raw_value": "key words found in code (83% of 12)",
+      "threshold": 0.6,
+      "verdict": "verified",
+      "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+    },
+    {
+      "name": "Claim check 'keywords' for timetable-ics",
+      "raw_value": "key words found in code (86% of 7)",
+      "threshold": 0.6,
+      "verdict": "verified",
+      "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+    },
+    {
+      "name": "Claim check 'sole' for timetable-ics",
+      "raw_value": "candidate wrote 100% of the lines at HEAD; key words found in code (75% of 8)",
+      "threshold": 0.5,
+      "verdict": "verified",
+      "source": "claim of building it all; under half of the lines blamed on the candidate contradicts it"
+    },
+    {
+      "name": "Claim check 'keywords' for timetable-ics",
+      "raw_value": "candidate wrote 100% of the lines at HEAD; key words found in code (75% of 8)",
+      "threshold": 0.6,
+      "verdict": "verified",
+      "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+    },
+    {
+      "name": "Knowledge points of the answer in turn 1",
+      "raw_value": 2.0,
+      "threshold": "specific >= 4.0, partial >= 1.5",
+      "verdict": "partial",
+      "source": "points needed to call an answer specific; chosen on the persona answers of sample candidate_01, 3 let a README paraphrase through"
+    },
+    {
+      "name": "Knowledge points of the answer in turn 2",
+      "raw_value": 2.0,
+      "threshold": "specific >= 4.0, partial >= 1.5",
+      "verdict": "partial",
+      "source": "points needed to call an answer specific; chosen on the persona answers of sample candidate_01, 3 let a README paraphrase through"
+    },
+    {
+      "name": "Knowledge points of the answer in turn 3",
+      "raw_value": 2.0,
+      "threshold": "specific >= 4.0, partial >= 1.5",
+      "verdict": "partial",
+      "source": "points needed to call an answer specific; chosen on the persona answers of sample candidate_01, 3 let a README paraphrase through"
+    },
+    {
+      "name": "History points for SprintBoard",
+      "raw_value": -2.25,
+      "threshold": "positive >= 0.75, negative <= -1.00",
+      "verdict": "negative",
+      "source": "history points: at least 0.75 counts as positive (sole author with incremental history = 1.0; a mismatch of resume dates = -0.25 leaves 0.75)"
+    },
+    {
+      "name": "Conversation points for SprintBoard",
+      "raw_value": 0,
+      "threshold": "positive >= 1.25, negative <= -1.25, needs 2 answered questions",
+      "verdict": "neutral",
+      "source": "conversation points at or above 1.25 count as positive: one answer with facts of its commit (1.0) plus a little more"
+    },
+    {
+      "name": "History points for timetable-ics",
+      "raw_value": 1.0,
+      "threshold": "positive >= 0.75, negative <= -1.00",
+      "verdict": "positive",
+      "source": "history points: at least 0.75 counts as positive (sole author with incremental history = 1.0; a mismatch of resume dates = -0.25 leaves 0.75)"
+    },
+    {
+      "name": "Conversation points for timetable-ics",
+      "raw_value": 0,
+      "threshold": "positive >= 1.25, negative <= -1.25, needs 2 answered questions",
+      "verdict": "none",
+      "source": "conversation points at or above 1.25 count as positive: one answer with facts of its commit (1.0) plus a little more"
+    },
+    {
+      "name": "Code fingerprints of SprintBoard",
+      "raw_value": 1454,
+      "threshold": "at least 40 to be compared with other candidates",
+      "verdict": "comparable",
+      "source": "a project with fewer than 40 fingerprints is too small to compare: tiny programs look alike"
+    },
+    {
+      "name": "Code fingerprints of timetable-ics",
+      "raw_value": 354,
+      "threshold": "at least 40 to be compared with other candidates",
+      "verdict": "comparable",
+      "source": "a project with fewer than 40 fingerprints is too small to compare: tiny programs look alike"
+    }
+  ],
+  "evidence_map": {
+    "SprintBoard": {
+      "repo": "sprint-board",
+      "source_lines": 792,
+      "original_lines": 792,
+      "coverage": 0.13,
+      "answered": 0.0,
+      "files": [
+        {
+          "path": "lib/store.js",
+          "lines": 151,
+          "candidate_share": 1.0,
+          "commits": 1,
+          "heat": 1,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "public/js/app.js",
+          "lines": 103,
+          "candidate_share": 1.0,
+          "commits": 1,
+          "heat": 2,
+          "asked": 2,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "scripts/smoke.js",
+          "lines": 100,
+          "candidate_share": 1.0,
+          "commits": 1,
+          "heat": 1,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "lib/router.js",
+          "lines": 96,
+          "candidate_share": 1.0,
+          "commits": 1,
+          "heat": 1,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "server.js",
+          "lines": 79,
+          "candidate_share": 1.0,
+          "commits": 1,
+          "heat": 0,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "public/js/dragdrop.js",
+          "lines": 78,
+          "candidate_share": 1.0,
+          "commits": 1,
+          "heat": 1,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "public/js/board.js",
+          "lines": 68,
+          "candidate_share": 1.0,
+          "commits": 1,
+          "heat": 0,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "lib/static.js",
+          "lines": 50,
+          "candidate_share": 1.0,
+          "commits": 1,
+          "heat": 1,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "lib/position.js",
+          "lines": 37,
+          "candidate_share": 1.0,
+          "commits": 1,
+          "heat": 0,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "public/js/api.js",
+          "lines": 30,
+          "candidate_share": 1.0,
+          "commits": 1,
+          "heat": 0,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        }
+      ]
+    },
+    "timetable-ics": {
+      "repo": "timetable-ics",
+      "source_lines": 152,
+      "original_lines": 152,
+      "coverage": 0.0,
+      "answered": 0.0,
+      "files": [
+        {
+          "path": "src/ics.js",
+          "lines": 56,
+          "candidate_share": 1.0,
+          "commits": 4,
+          "heat": 1,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "cli.js",
+          "lines": 55,
+          "candidate_share": 1.0,
+          "commits": 4,
+          "heat": 1,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        },
+        {
+          "path": "src/parse.js",
+          "lines": 41,
+          "candidate_share": 1.0,
+          "commits": 3,
+          "heat": 1,
+          "asked": 0,
+          "named": 0,
+          "boilerplate": null
+        }
+      ]
+    }
+  },
+  "claim_graph": {
+    "nodes": [
+      {
+        "id": "project:SprintBoard",
+        "type": "project",
+        "label": "SprintBoard"
+      },
+      {
+        "id": "claim:SprintBoard:1",
+        "type": "claim",
+        "project": "SprintBoard",
+        "label": "Designed and built a Kanban style task board from scratch over three months, with a Node.js REST API and a plain JavaScript front end, using no frame...",
+        "status": "contradicted",
+        "note": "no third-party dependency found in manifests or imports; claims about 90 days of work, the commits span 0.0 days (2 commits on 1 day(s)); candidate wrote 100% of the lines at HEAD; key words found in code (67% of 15)"
+      },
+      {
+        "id": "source:1",
+        "type": "resume",
+        "label": "Designed and built a Kanban style task board from scratch over three months, with a Node.js REST AP...",
+        "evidence": {
+          "type": "resume",
+          "quote": "Designed and built a Kanban style task board from scratch over three months, with a Node.js REST API and a plain JavaScript front end, using no frameworks or libraries."
+        }
+      },
+      {
+        "id": "source:2",
+        "type": "code",
+        "label": "package.json:1-17",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "package.json",
+          "start_line": 1,
+          "end_line": 17
+        }
+      },
+      {
+        "id": "source:3",
+        "type": "code",
+        "label": "lib/static.js:7-7",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "lib/static.js",
+          "start_line": 7,
+          "end_line": 7
+        }
+      },
+      {
+        "id": "source:4",
+        "type": "code",
+        "label": "lib/store.js:10-10",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "lib/store.js",
+          "start_line": 10,
+          "end_line": 10
+        }
+      },
+      {
+        "id": "source:5",
+        "type": "code",
+        "label": "scripts/smoke.js:9-9",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "scripts/smoke.js",
+          "start_line": 9,
+          "end_line": 9
+        }
+      },
+      {
+        "id": "source:6",
+        "type": "commit",
+        "label": "commit d1c54275",
+        "evidence": {
+          "type": "commit",
+          "repo": "sprint-board",
+          "commit": "d1c5427587cfe87b627164e3d5936ad4f0ee54bb"
+        }
+      },
+      {
+        "id": "source:7",
+        "type": "commit",
+        "label": "commit 09bd66ba",
+        "evidence": {
+          "type": "commit",
+          "repo": "sprint-board",
+          "commit": "09bd66bae8b8ad76d71e88b1e29eda22a5fe4dc8"
+        }
+      },
+      {
+        "id": "source:8",
+        "type": "code",
+        "label": "public/js/app.js:18-20",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "public/js/app.js",
+          "start_line": 18,
+          "end_line": 20
+        }
+      },
+      {
+        "id": "source:9",
+        "type": "code",
+        "label": "package.json:11-13",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "package.json",
+          "start_line": 11,
+          "end_line": 13
+        }
+      },
+      {
+        "id": "source:10",
+        "type": "code",
+        "label": "package.json:3-5",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "package.json",
+          "start_line": 3,
+          "end_line": 5
+        }
+      },
+      {
+        "id": "source:11",
+        "type": "code",
+        "label": "public/index.html:6-8",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "public/index.html",
+          "start_line": 6,
+          "end_line": 8
+        }
+      },
+      {
+        "id": "claim:SprintBoard:2",
+        "type": "claim",
+        "project": "SprintBoard",
+        "label": "Designed the card ordering scheme myself, so that moving a card changes one record instead of renumbering the whole column.",
+        "status": "verified",
+        "note": "candidate wrote 100% of the lines at HEAD; key words found in code (57% of 7)"
+      },
+      {
+        "id": "source:12",
+        "type": "resume",
+        "label": "Designed the card ordering scheme myself, so that moving a card changes one record instead of renum...",
+        "evidence": {
+          "type": "resume",
+          "quote": "Designed the card ordering scheme myself, so that moving a card changes one record instead of renumbering the whole column."
+        }
+      },
+      {
+        "id": "source:13",
+        "type": "code",
+        "label": "test/store.test.js:81-83",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "test/store.test.js",
+          "start_line": 81,
+          "end_line": 83
+        }
+      },
+      {
+        "id": "source:14",
+        "type": "code",
+        "label": "lib/store.js:37-39",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "lib/store.js",
+          "start_line": 37,
+          "end_line": 39
+        }
+      },
+      {
+        "id": "claim:SprintBoard:3",
+        "type": "claim",
+        "project": "SprintBoard",
+        "label": "Implemented drag and drop with optimistic updates that roll back when the server rejects a move.",
+        "status": "verified",
+        "note": "key words found in code (67% of 9)"
+      },
+      {
+        "id": "source:15",
+        "type": "resume",
+        "label": "Implemented drag and drop with optimistic updates that roll back when the server rejects a move.",
+        "evidence": {
+          "type": "resume",
+          "quote": "Implemented drag and drop with optimistic updates that roll back when the server rejects a move."
+        }
+      },
+      {
+        "id": "source:16",
+        "type": "code",
+        "label": "public/js/dragdrop.js:27-29",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "public/js/dragdrop.js",
+          "start_line": 27,
+          "end_line": 29
+        }
+      },
+      {
+        "id": "source:17",
+        "type": "code",
+        "label": "test/store.test.js:102-104",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "test/store.test.js",
+          "start_line": 102,
+          "end_line": 104
+        }
+      },
+      {
+        "id": "source:18",
+        "type": "code",
+        "label": "lib/static.js:18-20",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "lib/static.js",
+          "start_line": 18,
+          "end_line": 20
+        }
+      },
+      {
+        "id": "claim:SprintBoard:4",
+        "type": "claim",
+        "project": "SprintBoard",
+        "label": "Wrote 27 unit and API tests and a smoke script that walks through every endpoint.",
+        "status": "verified",
+        "note": "27 test declarations found (js test()/it()); key words found in code (50% of 4)"
+      },
+      {
+        "id": "source:19",
+        "type": "resume",
+        "label": "Wrote 27 unit and API tests and a smoke script that walks through every endpoint.",
+        "evidence": {
+          "type": "resume",
+          "quote": "Wrote 27 unit and API tests and a smoke script that walks through every endpoint."
+        }
+      },
+      {
+        "id": "source:20",
+        "type": "code",
+        "label": "test/api.test.js:42-90",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "test/api.test.js",
+          "start_line": 42,
+          "end_line": 90
+        }
+      },
+      {
+        "id": "source:21",
+        "type": "code",
+        "label": "test/position.test.js:9-32",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "test/position.test.js",
+          "start_line": 9,
+          "end_line": 32
+        }
+      },
+      {
+        "id": "source:22",
+        "type": "code",
+        "label": "test/store.test.js:22-119",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "test/store.test.js",
+          "start_line": 22,
+          "end_line": 119
+        }
+      },
+      {
+        "id": "project:timetable-ics",
+        "type": "project",
+        "label": "timetable-ics"
+      },
+      {
+        "id": "claim:timetable-ics:1",
+        "type": "claim",
+        "project": "timetable-ics",
+        "label": "Built a command line tool in Node.js that turns a CSV class timetable into an iCalendar file with weekly repeating events.",
+        "status": "verified",
+        "note": "key words found in code (83% of 12)"
+      },
+      {
+        "id": "source:23",
+        "type": "resume",
+        "label": "Built a command line tool in Node.js that turns a CSV class timetable into an iCalendar file with w...",
+        "evidence": {
+          "type": "resume",
+          "quote": "Built a command line tool in Node.js that turns a CSV class timetable into an iCalendar file with weekly repeating events."
+        }
+      },
+      {
+        "id": "source:24",
+        "type": "code",
+        "label": "package.json:3-5",
+        "evidence": {
+          "type": "code",
+          "repo": "timetable-ics",
+          "path": "package.json",
+          "start_line": 3,
+          "end_line": 5
+        }
+      },
+      {
+        "id": "source:25",
+        "type": "code",
+        "label": "src/parse.js:33-35",
+        "evidence": {
+          "type": "code",
+          "repo": "timetable-ics",
+          "path": "src/parse.js",
+          "start_line": 33,
+          "end_line": 35
+        }
+      },
+      {
+        "id": "source:26",
+        "type": "code",
+        "label": "test/ics.test.js:35-37",
+        "evidence": {
+          "type": "code",
+          "repo": "timetable-ics",
+          "path": "test/ics.test.js",
+          "start_line": 35,
+          "end_line": 37
+        }
+      },
+      {
+        "id": "source:27",
+        "type": "code",
+        "label": "cli.js:1-2",
+        "evidence": {
+          "type": "code",
+          "repo": "timetable-ics",
+          "path": "cli.js",
+          "start_line": 1,
+          "end_line": 2
+        }
+      },
+      {
+        "id": "source:28",
+        "type": "commit",
+        "label": "commit 77b60326",
+        "evidence": {
+          "type": "commit",
+          "repo": "timetable-ics",
+          "commit": "77b6032672198e5c2b93386ca3fe7ae5b12cea7e"
+        }
+      },
+      {
+        "id": "source:29",
+        "type": "commit",
+        "label": "commit 4789dda8",
+        "evidence": {
+          "type": "commit",
+          "repo": "timetable-ics",
+          "commit": "4789dda80dfc0bce9a7d3e65de1c135de5f59509"
+        }
+      },
+      {
+        "id": "claim:timetable-ics:2",
+        "type": "claim",
+        "project": "timetable-ics",
+        "label": "Found and fixed a bug with single digit hours after my own timetable failed to import, and added tests for it.",
+        "status": "verified",
+        "note": "key words found in code (86% of 7)"
+      },
+      {
+        "id": "source:30",
+        "type": "resume",
+        "label": "Found and fixed a bug with single digit hours after my own timetable failed to import, and added te...",
+        "evidence": {
+          "type": "resume",
+          "quote": "Found and fixed a bug with single digit hours after my own timetable failed to import, and added tests for it."
+        }
+      },
+      {
+        "id": "source:31",
+        "type": "code",
+        "label": "test/parse.test.js:28-30",
+        "evidence": {
+          "type": "code",
+          "repo": "timetable-ics",
+          "path": "test/parse.test.js",
+          "start_line": 28,
+          "end_line": 30
+        }
+      },
+      {
+        "id": "source:32",
+        "type": "code",
+        "label": "cli.js:3-5",
+        "evidence": {
+          "type": "code",
+          "repo": "timetable-ics",
+          "path": "cli.js",
+          "start_line": 3,
+          "end_line": 5
+        }
+      },
+      {
+        "id": "source:33",
+        "type": "code",
+        "label": "cli.js:6-8",
+        "evidence": {
+          "type": "code",
+          "repo": "timetable-ics",
+          "path": "cli.js",
+          "start_line": 6,
+          "end_line": 8
+        }
+      },
+      {
+        "id": "claim:timetable-ics:3",
+        "type": "claim",
+        "project": "timetable-ics",
+        "label": "Made the output the same on every run so that a test can compare the whole sample calendar with a saved file.",
+        "status": "verified",
+        "note": "candidate wrote 100% of the lines at HEAD; key words found in code (75% of 8)"
+      },
+      {
+        "id": "source:34",
+        "type": "resume",
+        "label": "Made the output the same on every run so that a test can compare the whole sample calendar with a s...",
+        "evidence": {
+          "type": "resume",
+          "quote": "Made the output the same on every run so that a test can compare the whole sample calendar with a saved file."
+        }
+      },
+      {
+        "id": "source:35",
+        "type": "commit",
+        "label": "commit 56fce349",
+        "evidence": {
+          "type": "commit",
+          "repo": "timetable-ics",
+          "commit": "56fce3496f2525c3960e1158676b9241c9cffd6e"
+        }
+      },
+      {
+        "id": "source:36",
+        "type": "code",
+        "label": "test/ics.test.js:56-58",
+        "evidence": {
+          "type": "code",
+          "repo": "timetable-ics",
+          "path": "test/ics.test.js",
+          "start_line": 56,
+          "end_line": 58
+        }
+      },
+      {
+        "id": "source:37",
+        "type": "code",
+        "label": "cli.js:17-19",
+        "evidence": {
+          "type": "code",
+          "repo": "timetable-ics",
+          "path": "cli.js",
+          "start_line": 17,
+          "end_line": 19
+        }
+      },
+      {
+        "id": "source:38",
+        "type": "code",
+        "label": "test/ics.test.js:49-51",
+        "evidence": {
+          "type": "code",
+          "repo": "timetable-ics",
+          "path": "test/ics.test.js",
+          "start_line": 49,
+          "end_line": 51
+        }
+      },
+      {
+        "id": "answer:1",
+        "type": "answer",
+        "project": "SprintBoard",
+        "label": "Turn 1: Placeholder answer 1. Replace this with what the candidate said.",
+        "status": "partial"
+      },
+      {
+        "id": "source:39",
+        "type": "code",
+        "label": "README.md:1-3",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "README.md",
+          "start_line": 1,
+          "end_line": 3
+        }
+      },
+      {
+        "id": "source:40",
+        "type": "code",
+        "label": "public/js/app.js:1-3",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "public/js/app.js",
+          "start_line": 1,
+          "end_line": 3
+        }
+      },
+      {
+        "id": "source:41",
+        "type": "answer",
+        "label": "answer turn 1",
+        "evidence": {
+          "type": "answer",
+          "turn": 1,
+          "quote": "Placeholder answer 1."
+        }
+      },
+      {
+        "id": "answer:2",
+        "type": "answer",
+        "project": "SprintBoard",
+        "label": "Turn 2: Placeholder answer 2. Replace this with what the candidate said.",
+        "status": "partial"
+      },
+      {
+        "id": "source:42",
+        "type": "answer",
+        "label": "answer turn 2",
+        "evidence": {
+          "type": "answer",
+          "turn": 2,
+          "quote": "Placeholder answer 2."
+        }
+      },
+      {
+        "id": "answer:3",
+        "type": "answer",
+        "project": "SprintBoard",
+        "label": "Turn 3: Placeholder answer 3. Replace this with what the candidate said.",
+        "status": "partial"
+      },
+      {
+        "id": "source:43",
+        "type": "code",
+        "label": "public/js/app.js:10-12",
+        "evidence": {
+          "type": "code",
+          "repo": "sprint-board",
+          "path": "public/js/app.js",
+          "start_line": 10,
+          "end_line": 12
+        }
+      },
+      {
+        "id": "source:44",
+        "type": "answer",
+        "label": "answer turn 3",
+        "evidence": {
+          "type": "answer",
+          "turn": 3,
+          "quote": "Placeholder answer 3."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "project:SprintBoard",
+        "to": "claim:SprintBoard:1",
+        "relation": "has claim"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:1",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:2",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:3",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:4",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:5",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:6",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:7",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:8",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:9",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:10",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:1",
+        "to": "source:11",
+        "relation": "cites"
+      },
+      {
+        "from": "project:SprintBoard",
+        "to": "claim:SprintBoard:2",
+        "relation": "has claim"
+      },
+      {
+        "from": "claim:SprintBoard:2",
+        "to": "source:12",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:2",
+        "to": "source:6",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:2",
+        "to": "source:7",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:2",
+        "to": "source:13",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:2",
+        "to": "source:14",
+        "relation": "cites"
+      },
+      {
+        "from": "project:SprintBoard",
+        "to": "claim:SprintBoard:3",
+        "relation": "has claim"
+      },
+      {
+        "from": "claim:SprintBoard:3",
+        "to": "source:15",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:3",
+        "to": "source:16",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:3",
+        "to": "source:17",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:3",
+        "to": "source:18",
+        "relation": "cites"
+      },
+      {
+        "from": "project:SprintBoard",
+        "to": "claim:SprintBoard:4",
+        "relation": "has claim"
+      },
+      {
+        "from": "claim:SprintBoard:4",
+        "to": "source:19",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:4",
+        "to": "source:20",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:4",
+        "to": "source:21",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:4",
+        "to": "source:22",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:SprintBoard:4",
+        "to": "source:9",
+        "relation": "cites"
+      },
+      {
+        "from": "project:timetable-ics",
+        "to": "claim:timetable-ics:1",
+        "relation": "has claim"
+      },
+      {
+        "from": "claim:timetable-ics:1",
+        "to": "source:23",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:1",
+        "to": "source:24",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:1",
+        "to": "source:25",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:1",
+        "to": "source:26",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:1",
+        "to": "source:27",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:1",
+        "to": "source:28",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:1",
+        "to": "source:29",
+        "relation": "cites"
+      },
+      {
+        "from": "project:timetable-ics",
+        "to": "claim:timetable-ics:2",
+        "relation": "has claim"
+      },
+      {
+        "from": "claim:timetable-ics:2",
+        "to": "source:30",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:2",
+        "to": "source:31",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:2",
+        "to": "source:32",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:2",
+        "to": "source:33",
+        "relation": "cites"
+      },
+      {
+        "from": "project:timetable-ics",
+        "to": "claim:timetable-ics:3",
+        "relation": "has claim"
+      },
+      {
+        "from": "claim:timetable-ics:3",
+        "to": "source:34",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:3",
+        "to": "source:28",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:3",
+        "to": "source:35",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:3",
+        "to": "source:36",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:3",
+        "to": "source:37",
+        "relation": "cites"
+      },
+      {
+        "from": "claim:timetable-ics:3",
+        "to": "source:38",
+        "relation": "cites"
+      },
+      {
+        "from": "project:SprintBoard",
+        "to": "answer:1",
+        "relation": "discussed in"
+      },
+      {
+        "from": "answer:1",
+        "to": "source:39",
+        "relation": "cites"
+      },
+      {
+        "from": "answer:1",
+        "to": "source:40",
+        "relation": "cites"
+      },
+      {
+        "from": "answer:1",
+        "to": "source:41",
+        "relation": "cites"
+      },
+      {
+        "from": "project:SprintBoard",
+        "to": "answer:2",
+        "relation": "discussed in"
+      },
+      {
+        "from": "answer:2",
+        "to": "source:6",
+        "relation": "cites"
+      },
+      {
+        "from": "answer:2",
+        "to": "source:42",
+        "relation": "cites"
+      },
+      {
+        "from": "answer:2",
+        "to": "source:7",
+        "relation": "cites"
+      },
+      {
+        "from": "project:SprintBoard",
+        "to": "answer:3",
+        "relation": "discussed in"
+      },
+      {
+        "from": "answer:3",
+        "to": "source:43",
+        "relation": "cites"
+      },
+      {
+        "from": "answer:3",
+        "to": "source:44",
+        "relation": "cites"
+      }
+    ]
+  },
+  "consistency": [],
+  "code_index": {
+    "SprintBoard": {
+      "status": "ready",
+      "definitions": 48,
+      "calls": 539
+    },
+    "timetable-ics": {
+      "status": "ready",
+      "definitions": 8,
+      "calls": 155
+    }
+  },
+  "boilerplate": {
+    "SprintBoard": {
+      "files": {},
+      "scaffolds": {},
+      "total_lines": 792,
+      "boilerplate_lines": 0,
+      "original_lines": 792,
+      "share": 0.0,
+      "flag": false,
+      "by_kind": {}
+    },
+    "timetable-ics": {
+      "files": {},
+      "scaffolds": {},
+      "total_lines": 152,
+      "boilerplate_lines": 0,
+      "original_lines": 152,
+      "share": 0.0,
+      "flag": false,
+      "by_kind": {}
+    }
+  },
+  "fingerprints": {
+    "SprintBoard": {
+      "repo": "sprint-board",
+      "k": 8,
+      "w": 4,
+      "n": 1454,
+      "hashes": [
+        235177,
+        359940,
+        903045,
+        1669453,
+        2030582,
+        2847841,
+        5922454,
+        6516347,
+        9289242,
+        10138188,
+        10147110,
+        10158974,
+        11108353,
+        11120511,
+        11676489,
+        13280312,
+        13371088,
+        13663190,
+        15550095,
+        16709133,
+        16802325,
+        17198416,
+        18356282,
+        21731219,
+        23170346,
+        23991285,
+        24024017,
+        24719656,
+        26086972,
+        27046907,
+        28345149,
+        30908934,
+        33184105,
+        35052567,
+        35242350,
+        36404878,
+        37524108,
+        41325644,
+        43937650,
+        44034840,
+        45533078,
+        46539162,
+        46969956,
+        47092822,
+        49033520,
+        50964933,
+        51145854,
+        51211922,
+        51394365,
+        51540530,
+        52199932,
+        52947794,
+        53669377,
+        54710137,
+        57455362,
+        58335843,
+        59077316,
+        59171496,
+        61577482,
+        62120942,
+        62740772,
+        64413321,
+        64549752,
+        64583895,
+        66695491,
+        69514068,
+        71778048,
+        72895797,
+        73543484,
+        74325007,
+        75684388,
+        75743838,
+        77526846,
+        78113167,
+        78991340,
+        79696748,
+        81306028,
+        81753214,
+        83157130,
+        83516181,
+        85793986,
+        86728806,
+        86809312,
+        87605050,
+        89457391,
+        90223146,
+        91953166,
+        92278580,
+        94358362,
+        95887036,
+        99488234,
+        99702203,
+        99801121,
+        100388720,
+        101430711,
+        107079175,
+        107197520,
+        108703205,
+        109595247,
+        109831450,
+        116735661,
+        117106104,
+        117421801,
+        119065109,
+        119263795,
+        119625814,
+        120188227,
+        120458599,
+        120691586,
+        123314617,
+        123399209,
+        123865094,
+        124309027,
+        124449583,
+        126915315,
+        126971269,
+        131075817,
+        133107289,
+        133537513,
+        137470983,
+        139863615,
+        140763893,
+        142074302,
+        143099246,
+        145674415,
+        146862283,
+        147355840,
+        148241030,
+        150283855,
+        150784903,
+        150905039,
+        152100289,
+        153948336,
+        154928053,
+        155772677,
+        156198806,
+        156366446,
+        157012365,
+        160900799,
+        164526347,
+        165692818,
+        166014440,
+        166637274,
+        166654279,
+        167605659,
+        172285490,
+        176409449,
+        176644476,
+        177785147,
+        178724583,
+        179781479,
+        180315884,
+        181009741,
+        181619895,
+        182037277,
+        183320297,
+        183453747,
+        183488686,
+        187524600,
+        188687163,
+        189337572,
+        189763716,
+        189858163,
+        191815618,
+        192315310,
+        192868652,
+        193271623,
+        193429010,
+        194040081,
+        195405084,
+        196741929,
+        197859848,
+        198221002,
+        199153065,
+        199351887,
+        199602830,
+        200657940,
+        203721227,
+        204269868,
+        204320708,
+        207093073,
+        210704427,
+        210928838,
+        210951200,
+        213878128,
+        214657424,
+        215710990,
+        215978895,
+        218548112,
+        219212806,
+        219895837,
+        220123436,
+        221347825,
+        221863515,
+        221915172,
+        222392725,
+        223450273,
+        224108720,
+        227224376,
+        227547780,
+        232622464,
+        235490208,
+        236007609,
+        237780382,
+        238200453,
+        238851291,
+        244554488,
+        246977640,
+        247000346,
+        248018661,
+        252882851,
+        253103291,
+        253181371,
+        253439794,
+        254396602,
+        257188007,
+        258986054,
+        259250071,
+        261805580,
+        263268520,
+        264132632,
+        265404385,
+        267619742,
+        269184166,
+        271767232,
+        272637120,
+        272689337,
+        278849554,
+        279090050,
+        282126156,
+        283562361,
+        284307291,
+        285034217,
+        286490841,
+        287947853,
+        288005682,
+        289017502,
+        290459862,
+        291008258,
+        292469042,
+        295029321,
+        298282036,
+        299356507,
+        300835194,
+        304894352,
+        305644558,
+        306502686,
+        308355470,
+        310630551,
+        313470922,
+        315458277,
+        317077797,
+        320106470,
+        321232472,
+        321981342,
+        322522641,
+        323313681,
+        324554358,
+        327334156,
+        327833104,
+        328287680,
+        328771461,
+        328915135,
+        329679589,
+        329908160,
+        331031792,
+        331534552,
+        332612054,
+        332852278,
+        333791196,
+        335600942,
+        335623526,
+        338156664,
+        339538219,
+        341325239,
+        341382043,
+        342441588,
+        346706216,
+        348727713,
+        349408549,
+        350499322,
+        351185671,
+        353126156,
+        353302864,
+        354348037,
+        357273443,
+        358219799,
+        358975763,
+        360354419,
+        360931343,
+        361550644,
+        361943548,
+        362190710,
+        366371548,
+        368008116,
+        369613522,
+        370437151,
+        373150927,
+        374297755,
+        375735051,
+        376416489,
+        377288691,
+        377470395,
+        379399635,
+        379462778,
+        379753570,
+        381695119,
+        381707610,
+        382983110,
+        383668532,
+        385019474,
+        387308343,
+        389094175,
+        389464199,
+        392075357,
+        392293561,
+        392708974,
+        392778126,
+        393363033,
+        393960718,
+        395699299,
+        395767866,
+        398858536,
+        400010709,
+        402643458,
+        402777482,
+        404132667,
+        405513337,
+        405981499,
+        407736397,
+        407758643,
+        408015737,
+        408062320,
+        408616929,
+        409507814,
+        413638625,
+        418631659,
+        420841832,
+        421433562,
+        423151845,
+        423876790,
+        425561553,
+        427315344,
+        428042683,
+        429343736,
+        429966371,
+        430567538,
+        431654053,
+        431934497,
+        435137965,
+        435523115,
+        436940175,
+        437649341,
+        439844853,
+        440737048,
+        443452533,
+        445224077,
+        445517792,
+        449177098,
+        449260517,
+        450495066,
+        450519980,
+        452204758,
+        452365064,
+        453198230,
+        454048683,
+        454275049,
+        455639501,
+        455712094,
+        458909829,
+        460323239,
+        460602243,
+        465995457,
+        466267292,
+        468764401,
+        478083598,
+        478314280,
+        478571682,
+        478826275,
+        479687456,
+        479710334,
+        480585239,
+        481159192,
+        481200511,
+        483664643,
+        483750615,
+        484748595,
+        486292778,
+        488067351,
+        488656382,
+        489244077,
+        491776211,
+        493494900,
+        494454392,
+        497119045,
+        500375686,
+        501939992,
+        502574336,
+        506688903,
+        507965540,
+        509647175,
+        516551888,
+        516855044,
+        517412660,
+        517671699,
+        518143772,
+        518493994,
+        519045710,
+        520273408,
+        521395595,
+        522253726,
+        525542173,
+        527121365,
+        527895887,
+        528786470,
+        530310330,
+        534407250,
+        534850272,
+        535458169,
+        535477851,
+        538823029,
+        539678975,
+        540880535,
+        540941712,
+        543882167,
+        545201146,
+        545369220,
+        549895025,
+        549966870,
+        551981433,
+        552843581,
+        552957322,
+        553607974,
+        555143950,
+        556122849,
+        557234739,
+        557270897,
+        557305272,
+        560173583,
+        560618902,
+        562224186,
+        564168704,
+        565581710,
+        571970173,
+        574053003,
+        574603952,
+        579203868,
+        579861874,
+        580024619,
+        580408597,
+        583733920,
+        585097184,
+        586200422,
+        587365653,
+        587929901,
+        588097034,
+        588231191,
+        588867930,
+        590055707,
+        591971340,
+        594207463,
+        594303305,
+        594392289,
+        594701334,
+        594844436,
+        595527432,
+        597030482,
+        599093441,
+        599907720,
+        600001755,
+        601528951,
+        602697908,
+        604347209,
+        607320128,
+        608408600,
+        608430671,
+        609308772,
+        609738925,
+        610378451,
+        611626681,
+        612399383,
+        613377442,
+        615980210,
+        616415958,
+        617221179,
+        622284732,
+        623977994,
+        624423551,
+        628096708,
+        631054028,
+        631350791,
+        632077644,
+        633259775,
+        633787404,
+        634615838,
+        636026769,
+        637015403,
+        639470818,
+        640890850,
+        642384173,
+        642458517,
+        642987341,
+        645710085,
+        648012615,
+        648886318,
+        649650980,
+        649980914,
+        652367376,
+        654384002,
+        654652643,
+        655758842,
+        656715734
+      ],
+      "subjects": []
+    },
+    "timetable-ics": {
+      "repo": "timetable-ics",
+      "k": 8,
+      "w": 4,
+      "n": 354,
+      "hashes": [
+        2030582,
+        5685608,
+        24755468,
+        35052567,
+        36397350,
+        53440269,
+        59077316,
+        62120942,
+        63894251,
+        71778048,
+        75743838,
+        78991340,
+        79829729,
+        117924731,
+        119263795,
+        126515228,
+        140065732,
+        140183908,
+        140988224,
+        147296928,
+        162639873,
+        163877592,
+        164526347,
+        171780460,
+        171996581,
+        174321247,
+        181009741,
+        185804002,
+        187048851,
+        187951916,
+        195755879,
+        198907395,
+        205510889,
+        207604548,
+        214867739,
+        216497962,
+        223450273,
+        229407651,
+        240791868,
+        244841832,
+        253103291,
+        257978929,
+        260902236,
+        261292150,
+        262118458,
+        265404385,
+        275436009,
+        280510123,
+        281287108,
+        291008258,
+        308355470,
+        308470342,
+        310586023,
+        320106470,
+        328915135,
+        333591740,
+        351689450,
+        355259603,
+        358219799,
+        366566885,
+        366736534,
+        369369246,
+        373358167,
+        383940740,
+        387207055,
+        394812343,
+        409398150,
+        420142765,
+        423560296,
+        426403761,
+        429343736,
+        438427396,
+        442172106,
+        448424195,
+        452204758,
+        460323239,
+        460433194,
+        465505020,
+        472573276,
+        478637131,
+        492072743,
+        501580848,
+        501939992,
+        509095543,
+        509647175,
+        510042565,
+        512617578,
+        515130341,
+        518115799,
+        520028612,
+        520197557,
+        522925035,
+        522979199,
+        530065048,
+        533326474,
+        534407250,
+        536200607,
+        539910394,
+        540880535,
+        541897653,
+        552375265,
+        553607974,
+        557531057,
+        561357559,
+        568309095,
+        573744618,
+        602448185,
+        604700657,
+        608002069,
+        613909737,
+        620332530,
+        623709573,
+        627899662,
+        628307442,
+        628345833,
+        640297972,
+        645710085,
+        647006130,
+        647604833,
+        650102910,
+        652367376,
+        656447669,
+        657098367,
+        670225657,
+        676268884,
+        683685973,
+        685177543,
+        685692449,
+        687030882,
+        699745398,
+        704306752,
+        706592933,
+        708526393,
+        711752513,
+        713946723,
+        717076058,
+        723964874,
+        724673629,
+        726031451,
+        730017263,
+        733312944,
+        744218744,
+        752677439,
+        769137111,
+        775974759,
+        778186595,
+        780482979,
+        780975427,
+        791855880,
+        802726909,
+        803769327,
+        810863372,
+        821258825,
+        825217337,
+        830708033,
+        835664777,
+        836012324,
+        836681734,
+        836972514,
+        841337951,
+        849686112,
+        856177041,
+        873332527,
+        874951936,
+        892413077,
+        896210807,
+        896437375,
+        911362244,
+        911457820,
+        917782207,
+        941864781,
+        952378774,
+        955448048,
+        966392463,
+        966536562,
+        966706245,
+        971059196,
+        971319244,
+        980419854,
+        981034352,
+        986257952,
+        990950497,
+        1003237868,
+        1008704103,
+        1015152695,
+        1018792916,
+        1019311844,
+        1031884956,
+        1047958639,
+        1055810534,
+        1057378962,
+        1062997678,
+        1098190925,
+        1102328969,
+        1104006593,
+        1108837310,
+        1115071672,
+        1120035080,
+        1123600296,
+        1131764987,
+        1137057579,
+        1137739354,
+        1148376874,
+        1156455651,
+        1158076290,
+        1167267445,
+        1168772625,
+        1171822096,
+        1177034833,
+        1188444545,
+        1191572080,
+        1193325098,
+        1199969742,
+        1214894990,
+        1221109134,
+        1229659925,
+        1235378767,
+        1235715762,
+        1238315042,
+        1240645731,
+        1249069849,
+        1253005165,
+        1259555111,
+        1260020734,
+        1273528653,
+        1281262683,
+        1285720306,
+        1291512092,
+        1292829756,
+        1296446640,
+        1305821939,
+        1306366700,
+        1307859446,
+        1329237140,
+        1338668694,
+        1357134406,
+        1359869408,
+        1362558586,
+        1368135805,
+        1389925530,
+        1392089899,
+        1395984728,
+        1419167759,
+        1422967570,
+        1428064074,
+        1430370375,
+        1458965353,
+        1484063154,
+        1495022925,
+        1505276357,
+        1506176883,
+        1520408150,
+        1524056789,
+        1524615161,
+        1527786633,
+        1551433543,
+        1554407085,
+        1561562630,
+        1573604915,
+        1586034770,
+        1589058799,
+        1601214402,
+        1623002023,
+        1626818235,
+        1658380514,
+        1661735709,
+        1662921991,
+        1668419372,
+        1670499485,
+        1703261620,
+        1706132190,
+        1719467332,
+        1734891549,
+        1739907453,
+        1757575809,
+        1761943939,
+        1768668071,
+        1790624720,
+        1823605911,
+        1831903844,
+        1832501560,
+        1854164846,
+        1889680093,
+        1896173793,
+        1899056167,
+        1919686387,
+        1926392248,
+        1927440161,
+        1945428603,
+        1978121798,
+        1981737623,
+        1987477882,
+        1988711732,
+        2033428407,
+        2037463552,
+        2045932559,
+        2092382462,
+        2098855215,
+        2120196209,
+        2131382490,
+        2142473760,
+        2148327103,
+        2165228071,
+        2170172389,
+        2187359887,
+        2214620779,
+        2215025674,
+        2217868297,
+        2224065909,
+        2239318323,
+        2239985163,
+        2248956902,
+        2265628420,
+        2272183627,
+        2289212520,
+        2294447169,
+        2320169769,
+        2329655746,
+        2349185716,
+        2354353033,
+        2361377951,
+        2366099977,
+        2383881911,
+        2389836616,
+        2418616642,
+        2418986181,
+        2421277021,
+        2444329516,
+        2453729725,
+        2480012030,
+        2480626927,
+        2568978785,
+        2572447318,
+        2578544888,
+        2601980197,
+        2602536365,
+        2608416219,
+        2680404652,
+        2698718221,
+        2734981325,
+        2756439857,
+        2780606229,
+        2808201521,
+        2834981333,
+        2855295487,
+        2890181153,
+        2899337834,
+        2946509998,
+        3060701878,
+        3091097557,
+        3137090243,
+        3145313325,
+        3263420189,
+        3866400910
+      ],
+      "subjects": [
+        101113779,
+        150590216,
+        397647843,
+        2451735645,
+        2797741386,
+        2803359607
+      ]
+    }
+  },
+  "job_fit_detail": [
+    {
+      "requirement": "JavaScript: comfortable with modern JavaScript, including asynchronous code with promises and `async`/`await`.",
+      "priority": "must",
+      "level": null
+    },
+    {
+      "requirement": "Node.js: able to build and debug a small HTTP service without relying on a framework to hide how requests are handled.",
+      "priority": "must",
+      "level": null
+    },
+    {
+      "requirement": "HTML and CSS: able to build a responsive page by hand and work with the DOM directly.",
+      "priority": "must",
+      "level": null
+    },
+    {
+      "requirement": "REST: able to design JSON endpoints with sensible methods, status codes and input validation.",
+      "priority": "must",
+      "level": null
+    },
+    {
+      "requirement": "Automated testing: experience writing unit tests or API tests for your own code.",
+      "priority": "must",
+      "level": null
+    },
+    {
+      "requirement": "Git: a history of small, meaningful commits and clear commit messages.",
+      "priority": "must",
+      "level": null
+    }
+  ]
+}

@@ -1,0 +1,5114 @@
+{
+  "candidate": "candidate_01",
+  "mode": "class",
+  "interview_mode": "copilot",
+  "lenient": false,
+  "failure": null,
+  "calls": [
+    {
+      "method": "start",
+      "params": {
+        "resume": {
+          "pdf_path": "C:\\Users\\Dell\\Desktop\\ai-interviewer-hack\\submission\\runs\\candidate_01-20270101-153427\\data/resume.pdf",
+          "text_path": "C:\\Users\\Dell\\Desktop\\ai-interviewer-hack\\submission\\runs\\candidate_01-20270101-153427\\data/resume.txt"
+        },
+        "repos": [
+          {
+            "name": "tlawng-raft",
+            "url": "https://gitforge.example/puii-chhangte/tlawng-raft",
+            "path": "C:\\Users\\Dell\\Desktop\\ai-interviewer-hack\\submission\\runs\\candidate_01-20270101-153427\\data/repos/tlawng-raft"
+          },
+          {
+            "name": "selfchat",
+            "url": "https://gitforge.example/puii-chhangte/selfchat",
+            "path": "C:\\Users\\Dell\\Desktop\\ai-interviewer-hack\\submission\\runs\\candidate_01-20270101-153427\\data/repos/selfchat"
+          }
+        ],
+        "job_description": {
+          "path": "C:\\Users\\Dell\\Desktop\\ai-interviewer-hack\\submission\\runs\\candidate_01-20270101-153427\\data/job_description.md"
+        },
+        "build_results": [
+          {
+            "repo": "tlawng-raft",
+            "status": "success",
+            "environment": "Docker image node:22.12.0-bookworm-slim",
+            "build_command": "npm run check",
+            "build_exit_code": 0,
+            "build_log_path": "C:\\Users\\Dell\\Desktop\\ai-interviewer-hack\\submission\\runs\\candidate_01-20270101-153427\\data/build_results/tlawng-raft/build.log",
+            "run_command": "npm test && npm run headless",
+            "run_exit_code": 0,
+            "run_output_path": "C:\\Users\\Dell\\Desktop\\ai-interviewer-hack\\submission\\runs\\candidate_01-20270101-153427\\data/build_results/tlawng-raft/run_output.txt"
+          },
+          {
+            "repo": "selfchat",
+            "status": "success",
+            "environment": "Docker image python:3.12.7-slim-bookworm",
+            "build_command": "python -m compileall selfchat tests demo.py",
+            "build_exit_code": 0,
+            "build_log_path": "C:\\Users\\Dell\\Desktop\\ai-interviewer-hack\\submission\\runs\\candidate_01-20270101-153427\\data/build_results/selfchat/build.log",
+            "run_command": "python -m unittest discover -s tests -t . -v && python demo.py",
+            "run_exit_code": 0,
+            "run_output_path": "C:\\Users\\Dell\\Desktop\\ai-interviewer-hack\\submission\\runs\\candidate_01-20270101-153427\\data/build_results/selfchat/run_output.txt"
+          }
+        ],
+        "mode": "copilot"
+      },
+      "result": {
+        "summary": "2 project(s) for Data Engineer Intern, most relevant first. selfchat: relevance 0.30, 3 claim(s) verified, 0 contradicted, 0 unverifiable. Tlawng Raft: relevance 0.13, 4 claim(s) verified, 0 contradicted, 0 unverifiable.",
+        "projects": [
+          {
+            "name": "selfchat",
+            "repo": "selfchat",
+            "overview": "Python project, 10 source file(s), 13 commit(s). Built with no third-party packages. The README begins: \"Notes for the terminal, like the chat with yourself on your phone.\"",
+            "relevance": "Covers 2 of 6 job requirements (score 0.30): Python, Data quality.",
+            "build_status": "success",
+            "claims": [
+              {
+                "claim": "Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only the standard library.",
+                "status": "verified",
+                "evidence": [
+                  {
+                    "type": "resume",
+                    "quote": "Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only the standard library."
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/cli.py",
+                    "start_line": 123,
+                    "end_line": 125
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/repl.py",
+                    "start_line": 12,
+                    "end_line": 14
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "demo.py",
+                    "start_line": 44,
+                    "end_line": 46
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/export.py",
+                    "start_line": 7,
+                    "end_line": 9
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "selfchat",
+                    "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "selfchat",
+                    "commit": "e81881a246ec3480e9fa0aff05b3c58ddc0ba4ee"
+                  }
+                ]
+              },
+              {
+                "claim": "Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damage older notes.",
+                "status": "verified",
+                "evidence": [
+                  {
+                    "type": "resume",
+                    "quote": "Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damage older notes."
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/store.py",
+                    "start_line": 49,
+                    "end_line": 51
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/cli.py",
+                    "start_line": 85,
+                    "end_line": 87
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/cli.py",
+                    "start_line": 94,
+                    "end_line": 96
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "tests/test_timefmt.py",
+                    "start_line": 28,
+                    "end_line": 30
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "selfchat",
+                    "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "selfchat",
+                    "commit": "34e38f6453b7d02323938faf8392b1ba73fa648b"
+                  }
+                ]
+              },
+              {
+                "claim": "Wrote 61 unittest tests and added a Markdown export.",
+                "status": "verified",
+                "evidence": [
+                  {
+                    "type": "resume",
+                    "quote": "Wrote 61 unittest tests and added a Markdown export."
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "tests/test_cli.py",
+                    "start_line": 25,
+                    "end_line": 100
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "tests/test_export.py",
+                    "start_line": 8,
+                    "end_line": 30
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "tests/test_message.py",
+                    "start_line": 7,
+                    "end_line": 25
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "tests/test_repl.py",
+                    "start_line": 30,
+                    "end_line": 62
+                  },
+                  {
+                    "type": "build",
+                    "repo": "selfchat",
+                    "quote": "Ran 61 tests in 0.051s"
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/cli.py",
+                    "start_line": 4,
+                    "end_line": 6
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "selfchat",
+                    "commit": "86ac9408bdfb41bc9011626cbbdc5f2544db8885"
+                  }
+                ]
+              }
+            ],
+            "statements": [
+              {
+                "text": "Mostly Python: 10 source file(s) with 599 lines, 8 test file(s).",
+                "evidence": [
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/store.py",
+                    "start_line": 1,
+                    "end_line": 3
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/cli.py",
+                    "start_line": 1,
+                    "end_line": 3
+                  }
+                ]
+              },
+              {
+                "text": "Main parts: selfchat/store.py (default_path, Store); selfchat/cli.py (cmd_say, cmd_log, cmd_tags); selfchat/repl.py (format_message, _number, run_command); demo.py (run, demo).",
+                "evidence": [
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/store.py",
+                    "start_line": 30,
+                    "end_line": 32
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/store.py",
+                    "start_line": 35,
+                    "end_line": 47
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/cli.py",
+                    "start_line": 11,
+                    "end_line": 14
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/cli.py",
+                    "start_line": 17,
+                    "end_line": 29
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/repl.py",
+                    "start_line": 24,
+                    "end_line": 29
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/repl.py",
+                    "start_line": 32,
+                    "end_line": 37
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "demo.py",
+                    "start_line": 25,
+                    "end_line": 28
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "demo.py",
+                    "start_line": 31,
+                    "end_line": 43
+                  }
+                ]
+              },
+              {
+                "text": "13 commit(s) by 1 author(s) on 13 day(s), from 2026-08-08 to 2026-09-13.",
+                "evidence": [
+                  {
+                    "type": "commit",
+                    "repo": "selfchat",
+                    "commit": "bbde3d70be5b83fb300ba8b5b4f02e8a8fd9705b"
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "selfchat",
+                    "commit": "de4755f0e023042a73b2ab6f94eaf4485bfc33f3"
+                  }
+                ]
+              },
+              {
+                "text": "All 13 commit(s) are by Lalrinpuii Chhangte, who matches the resume name.",
+                "evidence": [
+                  {
+                    "type": "commit",
+                    "repo": "selfchat",
+                    "commit": "bbde3d70be5b83fb300ba8b5b4f02e8a8fd9705b"
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "selfchat",
+                    "commit": "de4755f0e023042a73b2ab6f94eaf4485bfc33f3"
+                  }
+                ]
+              },
+              {
+                "text": "Tests: tests/__init__.py, tests/test_cli.py, tests/test_export.py; declarations counted: 61 x python def test_.",
+                "evidence": [
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "tests/test_cli.py",
+                    "start_line": 1,
+                    "end_line": 3
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "tests/test_export.py",
+                    "start_line": 1,
+                    "end_line": 3
+                  }
+                ]
+              },
+              {
+                "text": "Build `python -m compileall selfchat tests demo.py` succeeded (exit 0). Run `python -m unittest discover -s tests -t . -v && python demo.py` ended with exit code 0.",
+                "evidence": [
+                  {
+                    "type": "build",
+                    "repo": "selfchat",
+                    "quote": "Listing 'selfchat'..."
+                  }
+                ]
+              },
+              {
+                "text": "Job requirement \"Python\" is touched by this project's code (key-word coverage 100%).",
+                "evidence": [
+                  {
+                    "type": "job_description",
+                    "quote": "Python: you can write clear, tested scripts that read, transform and write data files such as CSV and JSON."
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/store.py",
+                    "start_line": 1,
+                    "end_line": 3
+                  }
+                ]
+              },
+              {
+                "text": "Job requirement \"Data quality\" is touched by this project's code (key-word coverage 52%).",
+                "evidence": [
+                  {
+                    "type": "job_description",
+                    "quote": "Data quality: you can design checks for missing values, duplicates and wrong types, and decide what should happen when a check fails."
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/message.py",
+                    "start_line": 29,
+                    "end_line": 31
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/repl.py",
+                    "start_line": 81,
+                    "end_line": 83
+                  },
+                  {
+                    "type": "code",
+                    "repo": "selfchat",
+                    "path": "selfchat/store.py",
+                    "start_line": 82,
+                    "end_line": 84
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Tlawng Raft",
+            "repo": "tlawng-raft",
+            "overview": "JavaScript project, 11 source file(s), 21 commit(s). Built with no third-party packages. The README begins: \"A small browser game. You steer a bamboo raft down the Tlawng river,\"",
+            "relevance": "Covers 0 of 6 job requirements (score 0.13).",
+            "build_status": "success",
+            "claims": [
+              {
+                "claim": "Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files.",
+                "status": "verified",
+                "evidence": [
+                  {
+                    "type": "resume",
+                    "quote": "Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files."
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "package.json",
+                    "start_line": 1,
+                    "end_line": 12
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "scripts/check.js",
+                    "start_line": 7,
+                    "end_line": 7
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "scripts/headless.js",
+                    "start_line": 14,
+                    "end_line": 14
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "src/main.js",
+                    "start_line": 1,
+                    "end_line": 1
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "index.html",
+                    "start_line": 10,
+                    "end_line": 12
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "index.html",
+                    "start_line": 12,
+                    "end_line": 14
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "src/main.js",
+                    "start_line": 1,
+                    "end_line": 2
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "scripts/check.js",
+                    "start_line": 17,
+                    "end_line": 19
+                  }
+                ]
+              },
+              {
+                "claim": "Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed from its number.",
+                "status": "verified",
+                "evidence": [
+                  {
+                    "type": "resume",
+                    "quote": "Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed from its number."
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "scripts/headless.js",
+                    "start_line": 106,
+                    "end_line": 107
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "test/rng.test.js",
+                    "start_line": 4,
+                    "end_line": 6
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "test/storage.test.js",
+                    "start_line": 16,
+                    "end_line": 18
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "tlawng-raft",
+                    "commit": "93eaf3ebf22010b9a55265a2e268a76d0644818d"
+                  }
+                ]
+              },
+              {
+                "claim": "Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, which I used to tune the difficulty.",
+                "status": "verified",
+                "evidence": [
+                  {
+                    "type": "resume",
+                    "quote": "Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, which I used to tune the difficulty."
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "test/collide.test.js",
+                    "start_line": 5,
+                    "end_line": 35
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "test/rng.test.js",
+                    "start_line": 5,
+                    "end_line": 35
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "test/spawner.test.js",
+                    "start_line": 18,
+                    "end_line": 83
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "test/storage.test.js",
+                    "start_line": 13,
+                    "end_line": 31
+                  },
+                  {
+                    "type": "build",
+                    "repo": "tlawng-raft",
+                    "quote": "# tests 30"
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "package.json",
+                    "start_line": 8,
+                    "end_line": 10
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "index.html",
+                    "start_line": 10,
+                    "end_line": 12
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "style.css",
+                    "start_line": 16,
+                    "end_line": 18
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "scripts/headless.js",
+                    "start_line": 74,
+                    "end_line": 76
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "tlawng-raft",
+                    "commit": "7fca27589f04a566822875d17da8e35ccf317892"
+                  }
+                ]
+              },
+              {
+                "claim": "Added pause, touch controls for phones and a best score that is kept in the browser.",
+                "status": "verified",
+                "evidence": [
+                  {
+                    "type": "resume",
+                    "quote": "Added pause, touch controls for phones and a best score that is kept in the browser."
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "src/storage.js",
+                    "start_line": 16,
+                    "end_line": 18
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "index.html",
+                    "start_line": 11,
+                    "end_line": 13
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "style.css",
+                    "start_line": 16,
+                    "end_line": 18
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "style.css",
+                    "start_line": 17,
+                    "end_line": 19
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "tlawng-raft",
+                    "commit": "dc8e4104770881875cfac94ea712edaf965a8fd7"
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "tlawng-raft",
+                    "commit": "3498f8280c6dc034e371919e6136cbbfe43ad89f"
+                  }
+                ]
+              }
+            ],
+            "statements": [
+              {
+                "text": "Mostly JavaScript: 11 source file(s) with 734 lines, 5 test file(s).",
+                "evidence": [
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "src/render.js",
+                    "start_line": 1,
+                    "end_line": 3
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "scripts/headless.js",
+                    "start_line": 1,
+                    "end_line": 3
+                  }
+                ]
+              },
+              {
+                "text": "Main parts: src/render.js (drawWater, drawRock, drawLog); scripts/headless.js (atArrival, openings, botKeys); src/world.js (createWorld, addRow, riverSpeed); src/spawner.js (clamp, takeSome, makeLogRow).",
+                "evidence": [
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "src/render.js",
+                    "start_line": 8,
+                    "end_line": 20
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "src/render.js",
+                    "start_line": 33,
+                    "end_line": 43
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "scripts/headless.js",
+                    "start_line": 22,
+                    "end_line": 31
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "scripts/headless.js",
+                    "start_line": 32,
+                    "end_line": 43
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "src/world.js",
+                    "start_line": 13,
+                    "end_line": 25
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "src/world.js",
+                    "start_line": 32,
+                    "end_line": 41
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "src/spawner.js",
+                    "start_line": 13,
+                    "end_line": 17
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "src/spawner.js",
+                    "start_line": 18,
+                    "end_line": 30
+                  }
+                ]
+              },
+              {
+                "text": "21 commit(s) by 1 author(s) on 20 day(s), from 2026-01-10 to 2026-03-15.",
+                "evidence": [
+                  {
+                    "type": "commit",
+                    "repo": "tlawng-raft",
+                    "commit": "0edc2860628037213207cbe4a64028ae7cb0a388"
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "tlawng-raft",
+                    "commit": "5736559900fb341f11ff06d8d20437dc2bf963ff"
+                  }
+                ]
+              },
+              {
+                "text": "All 21 commit(s) are by Lalrinpuii Chhangte, who matches the resume name.",
+                "evidence": [
+                  {
+                    "type": "commit",
+                    "repo": "tlawng-raft",
+                    "commit": "0edc2860628037213207cbe4a64028ae7cb0a388"
+                  },
+                  {
+                    "type": "commit",
+                    "repo": "tlawng-raft",
+                    "commit": "5736559900fb341f11ff06d8d20437dc2bf963ff"
+                  }
+                ]
+              },
+              {
+                "text": "Tests: test/collide.test.js, test/rng.test.js, test/spawner.test.js; declarations counted: 30 x js test()/it(), 30 x run/check(name, ...).",
+                "evidence": [
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "test/collide.test.js",
+                    "start_line": 1,
+                    "end_line": 3
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "test/rng.test.js",
+                    "start_line": 1,
+                    "end_line": 3
+                  },
+                  {
+                    "type": "code",
+                    "repo": "tlawng-raft",
+                    "path": "test/spawner.test.js",
+                    "start_line": 1,
+                    "end_line": 3
+                  }
+                ]
+              },
+              {
+                "text": "Build `npm run check` succeeded (exit 0). Run `npm test && npm run headless` ended with exit code 0.",
+                "evidence": [
+                  {
+                    "type": "build",
+                    "repo": "tlawng-raft",
+                    "quote": "> tlawng-raft@1.0.0 check"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "plan": [
+          {
+            "area": "ownership",
+            "focus": "About 3 questions. Ask which parts of each project the candidate wrote and in what order, and compare with the commit history."
+          },
+          {
+            "area": "understanding",
+            "focus": "About 3 questions. Ask what each project does, then how it works step by step, starting with selfchat."
+          },
+          {
+            "area": "design_reasoning",
+            "focus": "About 2 questions. Ask why decisions were made in selfchat, for example \"make it a package, argparse instead of reading sys.argv by hand\" (commit cc04d94)."
+          },
+          {
+            "area": "job_fit",
+            "focus": "About 2 questions. Ask how the projects show each job requirement; the code shows little for: SQL, ETL pipelines, Experience with a relational, Experience with scheduling or."
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 3.077062
+    },
+    {
+      "method": "suggest",
+      "params": {},
+      "result": {
+        "question": "In a few sentences, what does selfchat do, and what problem is it meant to solve?",
+        "reason": "Level 1: describing the project; compared with the code and README of selfchat.",
+        "area": "understanding",
+        "project": "selfchat",
+        "evidence": [
+          {
+            "type": "code",
+            "repo": "selfchat",
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 3
+          },
+          {
+            "type": "code",
+            "repo": "selfchat",
+            "path": "demo.py",
+            "start_line": 1,
+            "end_line": 3
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.000348
+    },
+    {
+      "method": "asked",
+      "params": {
+        "question": "In a few sentences, what does selfchat do, and what problem is it meant to solve?"
+      },
+      "result": {},
+      "error": null,
+      "seconds": 0.000152
+    },
+    {
+      "method": "record",
+      "params": {
+        "candidate_answer": "Placeholder answer 1. Replace this with what the candidate said."
+      },
+      "result": {
+        "assessment": "Vague answer to a what question: it needed a description that names real parts of the project. No level shown: nothing in the answer is about this code beyond what the question said. Judged on content only, not on wording.",
+        "follow_up": "Name the file or function where that happens, and say what it returns or raises when the input is wrong.",
+        "evidence": [
+          {
+            "type": "answer",
+            "turn": 1,
+            "quote": "Placeholder answer 1."
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.060143
+    },
+    {
+      "method": "notes",
+      "params": {},
+      "result": {
+        "verified": [
+          {
+            "text": "Resume claim holds in the code. selfchat: Wrote 61 unittest tests and added a Markdown export.",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Wrote 61 unittest tests and added a Markdown export."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_cli.py",
+                "start_line": 25,
+                "end_line": 100
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_export.py",
+                "start_line": 8,
+                "end_line": 30
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_message.py",
+                "start_line": 7,
+                "end_line": 25
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_repl.py",
+                "start_line": 30,
+                "end_line": 62
+              },
+              {
+                "type": "build",
+                "repo": "selfchat",
+                "quote": "Ran 61 tests in 0.051s"
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 4,
+                "end_line": 6
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "86ac9408bdfb41bc9011626cbbdc5f2544db8885"
+              },
+              {
+                "type": "answer",
+                "turn": 1,
+                "quote": "Placeholder answer 1. Replace this with what the"
+              }
+            ]
+          },
+          {
+            "text": "Resume claim holds in the code. selfchat: Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only the standard library."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 123,
+                "end_line": 125
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/repl.py",
+                "start_line": 12,
+                "end_line": 14
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "demo.py",
+                "start_line": 44,
+                "end_line": 46
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/export.py",
+                "start_line": 7,
+                "end_line": 9
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "e81881a246ec3480e9fa0aff05b3c58ddc0ba4ee"
+              },
+              {
+                "type": "answer",
+                "turn": 1,
+                "quote": "Placeholder answer 1. Replace this with what the"
+              }
+            ]
+          },
+          {
+            "text": "Resume claim holds in the code. selfchat: Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damag...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damage older notes."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/store.py",
+                "start_line": 49,
+                "end_line": 51
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 85,
+                "end_line": 87
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 94,
+                "end_line": 96
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_timefmt.py",
+                "start_line": 28,
+                "end_line": 30
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "34e38f6453b7d02323938faf8392b1ba73fa648b"
+              },
+              {
+                "type": "answer",
+                "turn": 1,
+                "quote": "Placeholder answer 1. Replace this with what the"
+              }
+            ]
+          }
+        ],
+        "contradicted": [],
+        "unclear": [
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files.",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "package.json",
+                "start_line": 1,
+                "end_line": 12
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/check.js",
+                "start_line": 7,
+                "end_line": 7
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 14,
+                "end_line": 14
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/main.js",
+                "start_line": 1,
+                "end_line": 1
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 10,
+                "end_line": 12
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 12,
+                "end_line": 14
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/main.js",
+                "start_line": 1,
+                "end_line": 2
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/check.js",
+                "start_line": 17,
+                "end_line": 19
+              }
+            ]
+          },
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, whi...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, which I used to tune the difficulty."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/collide.test.js",
+                "start_line": 5,
+                "end_line": 35
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/rng.test.js",
+                "start_line": 5,
+                "end_line": 35
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/spawner.test.js",
+                "start_line": 18,
+                "end_line": 83
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/storage.test.js",
+                "start_line": 13,
+                "end_line": 31
+              },
+              {
+                "type": "build",
+                "repo": "tlawng-raft",
+                "quote": "# tests 30"
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "package.json",
+                "start_line": 8,
+                "end_line": 10
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 10,
+                "end_line": 12
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 74,
+                "end_line": 76
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "7fca27589f04a566822875d17da8e35ccf317892"
+              }
+            ]
+          },
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed from its number."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 106,
+                "end_line": 107
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/rng.test.js",
+                "start_line": 4,
+                "end_line": 6
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/storage.test.js",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "93eaf3ebf22010b9a55265a2e268a76d0644818d"
+              }
+            ]
+          },
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Added pause, touch controls for phones and a best score that is kept in the browser.",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Added pause, touch controls for phones and a best score that is kept in the browser."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/storage.js",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 11,
+                "end_line": 13
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 17,
+                "end_line": 19
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "dc8e4104770881875cfac94ea712edaf965a8fd7"
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "3498f8280c6dc034e371919e6136cbbfe43ad89f"
+              }
+            ]
+          },
+          {
+            "text": "Nothing asked yet about ownership.",
+            "evidence": []
+          },
+          {
+            "text": "Nothing asked yet about design reasoning.",
+            "evidence": []
+          },
+          {
+            "text": "Nothing asked yet about job fit.",
+            "evidence": []
+          },
+          {
+            "text": "No question yet about Tlawng Raft.",
+            "evidence": []
+          },
+          {
+            "text": "Turn 1: the answer had no checkable content about the code (understanding).",
+            "evidence": [
+              {
+                "type": "answer",
+                "turn": 1,
+                "quote": "Placeholder answer 1. Replace this with what the"
+              }
+            ]
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.002842
+    },
+    {
+      "method": "suggest",
+      "params": {},
+      "result": {
+        "question": "Name the file or function where that happens, and say what it returns or raises when the input is wrong.",
+        "reason": "None",
+        "area": "understanding",
+        "project": "selfchat",
+        "evidence": [
+          {
+            "type": "code",
+            "repo": "selfchat",
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 3
+          },
+          {
+            "type": "code",
+            "repo": "selfchat",
+            "path": "demo.py",
+            "start_line": 1,
+            "end_line": 3
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.000253
+    },
+    {
+      "method": "asked",
+      "params": {
+        "question": "Name the file or function where that happens, and say what it returns or raises when the input is wrong."
+      },
+      "result": {},
+      "error": null,
+      "seconds": 0.000149
+    },
+    {
+      "method": "record",
+      "params": {
+        "candidate_answer": "Placeholder answer 2. Replace this with what the candidate said."
+      },
+      "result": {
+        "assessment": "Vague answer to a what question: it needed a description that names real parts of the project. No level shown: nothing in the answer is about this code beyond what the question said. Judged on content only, not on wording.",
+        "follow_up": null,
+        "evidence": [
+          {
+            "type": "answer",
+            "turn": 2,
+            "quote": "Placeholder answer 2."
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.002099
+    },
+    {
+      "method": "notes",
+      "params": {},
+      "result": {
+        "verified": [
+          {
+            "text": "Resume claim holds in the code. selfchat: Wrote 61 unittest tests and added a Markdown export.",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Wrote 61 unittest tests and added a Markdown export."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_cli.py",
+                "start_line": 25,
+                "end_line": 100
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_export.py",
+                "start_line": 8,
+                "end_line": 30
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_message.py",
+                "start_line": 7,
+                "end_line": 25
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_repl.py",
+                "start_line": 30,
+                "end_line": 62
+              },
+              {
+                "type": "build",
+                "repo": "selfchat",
+                "quote": "Ran 61 tests in 0.051s"
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 4,
+                "end_line": 6
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "86ac9408bdfb41bc9011626cbbdc5f2544db8885"
+              },
+              {
+                "type": "answer",
+                "turn": 2,
+                "quote": "Placeholder answer 2. Replace this with what the"
+              }
+            ]
+          },
+          {
+            "text": "Resume claim holds in the code. selfchat: Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only the standard library."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 123,
+                "end_line": 125
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/repl.py",
+                "start_line": 12,
+                "end_line": 14
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "demo.py",
+                "start_line": 44,
+                "end_line": 46
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/export.py",
+                "start_line": 7,
+                "end_line": 9
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "e81881a246ec3480e9fa0aff05b3c58ddc0ba4ee"
+              },
+              {
+                "type": "answer",
+                "turn": 2,
+                "quote": "Placeholder answer 2. Replace this with what the"
+              }
+            ]
+          },
+          {
+            "text": "Resume claim holds in the code. selfchat: Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damag...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damage older notes."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/store.py",
+                "start_line": 49,
+                "end_line": 51
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 85,
+                "end_line": 87
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 94,
+                "end_line": 96
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_timefmt.py",
+                "start_line": 28,
+                "end_line": 30
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "34e38f6453b7d02323938faf8392b1ba73fa648b"
+              },
+              {
+                "type": "answer",
+                "turn": 2,
+                "quote": "Placeholder answer 2. Replace this with what the"
+              }
+            ]
+          }
+        ],
+        "contradicted": [],
+        "unclear": [
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files.",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "package.json",
+                "start_line": 1,
+                "end_line": 12
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/check.js",
+                "start_line": 7,
+                "end_line": 7
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 14,
+                "end_line": 14
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/main.js",
+                "start_line": 1,
+                "end_line": 1
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 10,
+                "end_line": 12
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 12,
+                "end_line": 14
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/main.js",
+                "start_line": 1,
+                "end_line": 2
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/check.js",
+                "start_line": 17,
+                "end_line": 19
+              }
+            ]
+          },
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, whi...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, which I used to tune the difficulty."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/collide.test.js",
+                "start_line": 5,
+                "end_line": 35
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/rng.test.js",
+                "start_line": 5,
+                "end_line": 35
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/spawner.test.js",
+                "start_line": 18,
+                "end_line": 83
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/storage.test.js",
+                "start_line": 13,
+                "end_line": 31
+              },
+              {
+                "type": "build",
+                "repo": "tlawng-raft",
+                "quote": "# tests 30"
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "package.json",
+                "start_line": 8,
+                "end_line": 10
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 10,
+                "end_line": 12
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 74,
+                "end_line": 76
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "7fca27589f04a566822875d17da8e35ccf317892"
+              }
+            ]
+          },
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed from its number."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 106,
+                "end_line": 107
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/rng.test.js",
+                "start_line": 4,
+                "end_line": 6
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/storage.test.js",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "93eaf3ebf22010b9a55265a2e268a76d0644818d"
+              }
+            ]
+          },
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Added pause, touch controls for phones and a best score that is kept in the browser.",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Added pause, touch controls for phones and a best score that is kept in the browser."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/storage.js",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 11,
+                "end_line": 13
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 17,
+                "end_line": 19
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "dc8e4104770881875cfac94ea712edaf965a8fd7"
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "3498f8280c6dc034e371919e6136cbbfe43ad89f"
+              }
+            ]
+          },
+          {
+            "text": "Nothing asked yet about ownership.",
+            "evidence": []
+          },
+          {
+            "text": "Nothing asked yet about design reasoning.",
+            "evidence": []
+          },
+          {
+            "text": "Nothing asked yet about job fit.",
+            "evidence": []
+          },
+          {
+            "text": "No question yet about Tlawng Raft.",
+            "evidence": []
+          },
+          {
+            "text": "Turn 1: the answer had no checkable content about the code (understanding).",
+            "evidence": [
+              {
+                "type": "answer",
+                "turn": 1,
+                "quote": "Placeholder answer 1. Replace this with what the"
+              }
+            ]
+          },
+          {
+            "text": "Turn 2: the answer had no checkable content about the code (understanding).",
+            "evidence": [
+              {
+                "type": "answer",
+                "turn": 2,
+                "quote": "Placeholder answer 2. Replace this with what the"
+              }
+            ]
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.003385
+    },
+    {
+      "method": "suggest",
+      "params": {},
+      "result": {
+        "question": "Your commit 34e38f6 (\"fix: note saved right after a cut off line was lost too\") changed selfchat/__init__.py. What was going wrong before that commit, and how did you find the cause?",
+        "reason": "The story behind a fix is hard to get from the code; compare with commit 34e38f6.",
+        "area": "ownership",
+        "project": "selfchat",
+        "evidence": [
+          {
+            "type": "commit",
+            "repo": "selfchat",
+            "commit": "34e38f6453b7d02323938faf8392b1ba73fa648b"
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.000262
+    },
+    {
+      "method": "asked",
+      "params": {
+        "question": "Your commit 34e38f6 (\"fix: note saved right after a cut off line was lost too\") changed selfchat/__init__.py. What was going wrong before that commit, and how did you find the cause?"
+      },
+      "result": {},
+      "error": null,
+      "seconds": 0.000146
+    },
+    {
+      "method": "record",
+      "params": {
+        "candidate_answer": "Placeholder answer 3. Replace this with what the candidate said."
+      },
+      "result": {
+        "assessment": "Vague answer to a history question: it needed facts of the change that was made. No level shown: nothing in the answer is about this code beyond what the question said. Judged on content only, not on wording.",
+        "follow_up": "What was the first symptom you noticed, and what did you try before you found the cause?",
+        "evidence": [
+          {
+            "type": "answer",
+            "turn": 3,
+            "quote": "Placeholder answer 3."
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.671303
+    },
+    {
+      "method": "notes",
+      "params": {},
+      "result": {
+        "verified": [
+          {
+            "text": "Resume claim holds in the code. selfchat: Wrote 61 unittest tests and added a Markdown export.",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Wrote 61 unittest tests and added a Markdown export."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_cli.py",
+                "start_line": 25,
+                "end_line": 100
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_export.py",
+                "start_line": 8,
+                "end_line": 30
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_message.py",
+                "start_line": 7,
+                "end_line": 25
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_repl.py",
+                "start_line": 30,
+                "end_line": 62
+              },
+              {
+                "type": "build",
+                "repo": "selfchat",
+                "quote": "Ran 61 tests in 0.051s"
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 4,
+                "end_line": 6
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "86ac9408bdfb41bc9011626cbbdc5f2544db8885"
+              },
+              {
+                "type": "answer",
+                "turn": 3,
+                "quote": "Placeholder answer 3. Replace this with what the"
+              }
+            ]
+          },
+          {
+            "text": "Resume claim holds in the code. selfchat: Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only the standard library."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 123,
+                "end_line": 125
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/repl.py",
+                "start_line": 12,
+                "end_line": 14
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "demo.py",
+                "start_line": 44,
+                "end_line": 46
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/export.py",
+                "start_line": 7,
+                "end_line": 9
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "e81881a246ec3480e9fa0aff05b3c58ddc0ba4ee"
+              },
+              {
+                "type": "answer",
+                "turn": 3,
+                "quote": "Placeholder answer 3. Replace this with what the"
+              }
+            ]
+          },
+          {
+            "text": "Resume claim holds in the code. selfchat: Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damag...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damage older notes."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/store.py",
+                "start_line": 49,
+                "end_line": 51
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 85,
+                "end_line": 87
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 94,
+                "end_line": 96
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_timefmt.py",
+                "start_line": 28,
+                "end_line": 30
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+              },
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "34e38f6453b7d02323938faf8392b1ba73fa648b"
+              },
+              {
+                "type": "answer",
+                "turn": 3,
+                "quote": "Placeholder answer 3. Replace this with what the"
+              }
+            ]
+          }
+        ],
+        "contradicted": [],
+        "unclear": [
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files.",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "package.json",
+                "start_line": 1,
+                "end_line": 12
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/check.js",
+                "start_line": 7,
+                "end_line": 7
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 14,
+                "end_line": 14
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/main.js",
+                "start_line": 1,
+                "end_line": 1
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 10,
+                "end_line": 12
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 12,
+                "end_line": 14
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/main.js",
+                "start_line": 1,
+                "end_line": 2
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/check.js",
+                "start_line": 17,
+                "end_line": 19
+              }
+            ]
+          },
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, whi...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, which I used to tune the difficulty."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/collide.test.js",
+                "start_line": 5,
+                "end_line": 35
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/rng.test.js",
+                "start_line": 5,
+                "end_line": 35
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/spawner.test.js",
+                "start_line": 18,
+                "end_line": 83
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/storage.test.js",
+                "start_line": 13,
+                "end_line": 31
+              },
+              {
+                "type": "build",
+                "repo": "tlawng-raft",
+                "quote": "# tests 30"
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "package.json",
+                "start_line": 8,
+                "end_line": 10
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 10,
+                "end_line": 12
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 74,
+                "end_line": 76
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "7fca27589f04a566822875d17da8e35ccf317892"
+              }
+            ]
+          },
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed...",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed from its number."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 106,
+                "end_line": 107
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/rng.test.js",
+                "start_line": 4,
+                "end_line": 6
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/storage.test.js",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "93eaf3ebf22010b9a55265a2e268a76d0644818d"
+              }
+            ]
+          },
+          {
+            "text": "The code supports this resume claim, not yet discussed with the candidate. Tlawng Raft: Added pause, touch controls for phones and a best score that is kept in the browser.",
+            "evidence": [
+              {
+                "type": "resume",
+                "quote": "Added pause, touch controls for phones and a best score that is kept in the browser."
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/storage.js",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 11,
+                "end_line": 13
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 16,
+                "end_line": 18
+              },
+              {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 17,
+                "end_line": 19
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "dc8e4104770881875cfac94ea712edaf965a8fd7"
+              },
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "3498f8280c6dc034e371919e6136cbbfe43ad89f"
+              }
+            ]
+          },
+          {
+            "text": "Nothing asked yet about design reasoning.",
+            "evidence": []
+          },
+          {
+            "text": "Nothing asked yet about job fit.",
+            "evidence": []
+          },
+          {
+            "text": "No question yet about Tlawng Raft.",
+            "evidence": []
+          },
+          {
+            "text": "Turn 1: the answer had no checkable content about the code (understanding).",
+            "evidence": [
+              {
+                "type": "answer",
+                "turn": 1,
+                "quote": "Placeholder answer 1. Replace this with what the"
+              }
+            ]
+          },
+          {
+            "text": "Turn 2: the answer had no checkable content about the code (understanding).",
+            "evidence": [
+              {
+                "type": "answer",
+                "turn": 2,
+                "quote": "Placeholder answer 2. Replace this with what the"
+              }
+            ]
+          },
+          {
+            "text": "Turn 3: the answer had no checkable content about the code (ownership).",
+            "evidence": [
+              {
+                "type": "answer",
+                "turn": 3,
+                "quote": "Placeholder answer 3. Replace this with what the"
+              }
+            ]
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.003165
+    },
+    {
+      "method": "report",
+      "params": {},
+      "result": {
+        "verdict": "Inconclusive",
+        "evidence": [
+          {
+            "type": "commit",
+            "repo": "tlawng-raft",
+            "commit": "0edc2860628037213207cbe4a64028ae7cb0a388"
+          },
+          {
+            "type": "commit",
+            "repo": "selfchat",
+            "commit": "bbde3d70be5b83fb300ba8b5b4f02e8a8fd9705b"
+          },
+          {
+            "type": "answer",
+            "turn": 1,
+            "quote": "Placeholder answer 1. Replace this with what the"
+          },
+          {
+            "type": "answer",
+            "turn": 2,
+            "quote": "Placeholder answer 2. Replace this with what the"
+          }
+        ],
+        "summary": "Verdict: Inconclusive. 3 question(s) were asked. selfchat: Inconclusive. History positive (1.00): wrote 100% of the lines at HEAD. Conversation neutral (-1.05): turn 1 answer had no content about the code; turn 2 answer had no content about the code; turn 3 could not say what changed in its own commit. Tlawng Raft: Inconclusive. History positive (1.00): wrote 100% of the lines at HEAD. Conversation none (0.00): no answers about this project. Ownership has no level: it was asked about and the answers did not reach level 1. Understanding has no level: it was asked about and the answers did not reach level 1. Design reasoning has no level: it was not asked about. 6 of 6 job requirements have no level (not covered well enough in the interview, not a finding against the candidate). Inconclusive means the evidence was not enough. It is not a finding against the candidate.",
+        "projects": [
+          {
+            "name": "Tlawng Raft",
+            "repo": "tlawng-raft",
+            "verdict": "Inconclusive",
+            "evidence": [
+              {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "0edc2860628037213207cbe4a64028ae7cb0a388"
+              }
+            ]
+          },
+          {
+            "name": "selfchat",
+            "repo": "selfchat",
+            "verdict": "Inconclusive",
+            "evidence": [
+              {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "bbde3d70be5b83fb300ba8b5b4f02e8a8fd9705b"
+              },
+              {
+                "type": "answer",
+                "turn": 1,
+                "quote": "Placeholder answer 1. Replace this with what the"
+              },
+              {
+                "type": "answer",
+                "turn": 2,
+                "quote": "Placeholder answer 2. Replace this with what the"
+              }
+            ]
+          }
+        ],
+        "skills": {
+          "ownership": {
+            "level": null,
+            "evidence": []
+          },
+          "understanding": {
+            "level": null,
+            "evidence": []
+          },
+          "design_reasoning": {
+            "level": null,
+            "evidence": []
+          }
+        },
+        "job_fit": [
+          {
+            "requirement": "SQL: you can write queries with joins, grouping and subqueries against a relational database, and explain what a query returns.",
+            "level": null,
+            "evidence": [
+              {
+                "type": "job_description",
+                "quote": "SQL: you can write queries with joins, grouping and subqueries against a relational database, and explain what a query returns."
+              }
+            ]
+          },
+          {
+            "requirement": "Python: you can write clear, tested scripts that read, transform and write data files such as CSV and JSON.",
+            "level": null,
+            "evidence": [
+              {
+                "type": "job_description",
+                "quote": "Python: you can write clear, tested scripts that read, transform and write data files such as CSV and JSON."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/store.py",
+                "start_line": 1,
+                "end_line": 3
+              }
+            ]
+          },
+          {
+            "requirement": "ETL pipelines: you understand the extract, transform and load steps and how a pipeline should behave when it is run again after a failure.",
+            "level": null,
+            "evidence": [
+              {
+                "type": "job_description",
+                "quote": "ETL pipelines: you understand the extract, transform and load steps and how a pipeline should behave when it is run again after a failure."
+              }
+            ]
+          },
+          {
+            "requirement": "Data quality: you can design checks for missing values, duplicates and wrong types, and decide what should happen when a check fails.",
+            "level": null,
+            "evidence": [
+              {
+                "type": "job_description",
+                "quote": "Data quality: you can design checks for missing values, duplicates and wrong types, and decide what should happen when a check fails."
+              },
+              {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/message.py",
+                "start_line": 29,
+                "end_line": 31
+              }
+            ]
+          },
+          {
+            "requirement": "Experience with a relational database such as PostgreSQL or SQLite in a project of your own, including designing the tables.",
+            "level": null,
+            "evidence": [
+              {
+                "type": "job_description",
+                "quote": "Experience with a relational database such as PostgreSQL or SQLite in a project of your own, including designing the tables."
+              }
+            ]
+          },
+          {
+            "requirement": "Experience with scheduling or automating jobs, for example with cron or a workflow tool.",
+            "level": null,
+            "evidence": [
+              {
+                "type": "job_description",
+                "quote": "Experience with scheduling or automating jobs, for example with cron or a workflow tool."
+              }
+            ]
+          }
+        ],
+        "heuristics": [
+          {
+            "name": "Share of added lines held by the biggest commit in tlawng-raft",
+            "raw_value": 0.117,
+            "threshold": 0.5,
+            "verdict": "no bulk commit",
+            "source": "judgement: a single commit that adds half of all lines is how pasted code usually appears; genuine work seldom looks like this"
+          },
+          {
+            "name": "Share of added lines held by the biggest commit in selfchat",
+            "raw_value": 0.138,
+            "threshold": 0.5,
+            "verdict": "no bulk commit",
+            "source": "judgement: a single commit that adds half of all lines is how pasted code usually appears; genuine work seldom looks like this"
+          },
+          {
+            "name": "Key-word coverage of requirement \"SQL\" in selfchat",
+            "raw_value": 0.2,
+            "threshold": 0.5,
+            "verdict": "not touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"Python\" in selfchat",
+            "raw_value": 1.0,
+            "threshold": 0.5,
+            "verdict": "touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"ETL pipelines\" in selfchat",
+            "raw_value": 0.1,
+            "threshold": 0.5,
+            "verdict": "not touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"Data quality\" in selfchat",
+            "raw_value": 0.518,
+            "threshold": 0.5,
+            "verdict": "touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"Experience with a relational\" in selfchat",
+            "raw_value": 0.0,
+            "threshold": 0.5,
+            "verdict": "not touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"Experience with scheduling or\" in selfchat",
+            "raw_value": 0.0,
+            "threshold": 0.5,
+            "verdict": "not touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"SQL\" in tlawng-raft",
+            "raw_value": 0.12,
+            "threshold": 0.5,
+            "verdict": "not touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"Python\" in tlawng-raft",
+            "raw_value": 0.16,
+            "threshold": 0.5,
+            "verdict": "not touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"ETL pipelines\" in tlawng-raft",
+            "raw_value": 0.1,
+            "threshold": 0.5,
+            "verdict": "not touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"Data quality\" in tlawng-raft",
+            "raw_value": 0.409,
+            "threshold": 0.5,
+            "verdict": "not touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"Experience with a relational\" in tlawng-raft",
+            "raw_value": 0.0,
+            "threshold": 0.5,
+            "verdict": "not touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Key-word coverage of requirement \"Experience with scheduling or\" in tlawng-raft",
+            "raw_value": 0.0,
+            "threshold": 0.5,
+            "verdict": "not touched",
+            "source": "judgement: at least half of the requirement's key words found in the project's code"
+          },
+          {
+            "name": "Claim check 'keywords' for selfchat",
+            "raw_value": "key words found in code (69% of 13)",
+            "threshold": 0.6,
+            "verdict": "verified",
+            "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+          },
+          {
+            "name": "Claim check 'keywords' for selfchat",
+            "raw_value": "key words found in code (82% of 11)",
+            "threshold": 0.6,
+            "verdict": "verified",
+            "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+          },
+          {
+            "name": "Claim check 'test_count' for selfchat",
+            "raw_value": "61 test declarations found (python def test_); key words found in code (100% of 2)",
+            "threshold": 0.75,
+            "verdict": "verified",
+            "source": "claim says N tests; fewer than 75% of N found is a mismatch beyond counting noise (parametrised tests, helper styles)"
+          },
+          {
+            "name": "Claim check 'keywords' for selfchat",
+            "raw_value": "61 test declarations found (python def test_); key words found in code (100% of 2)",
+            "threshold": 0.6,
+            "verdict": "verified",
+            "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+          },
+          {
+            "name": "Claim check 'no_deps' for Tlawng Raft",
+            "raw_value": "no third-party dependency found in manifests or imports; key words found in code (62% of 8)",
+            "threshold": 0.6,
+            "verdict": "verified",
+            "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+          },
+          {
+            "name": "Claim check 'keywords' for Tlawng Raft",
+            "raw_value": "no third-party dependency found in manifests or imports; key words found in code (62% of 8)",
+            "threshold": 0.6,
+            "verdict": "verified",
+            "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+          },
+          {
+            "name": "Claim check 'keywords' for Tlawng Raft",
+            "raw_value": "key words found in code (62% of 8)",
+            "threshold": 0.6,
+            "verdict": "verified",
+            "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+          },
+          {
+            "name": "Claim check 'test_count' for Tlawng Raft",
+            "raw_value": "30 test declarations found (js test()/it()); key words found in code (56% of 9)",
+            "threshold": 0.75,
+            "verdict": "verified",
+            "source": "claim says N tests; fewer than 75% of N found is a mismatch beyond counting noise (parametrised tests, helper styles)"
+          },
+          {
+            "name": "Claim check 'keywords' for Tlawng Raft",
+            "raw_value": "30 test declarations found (js test()/it()); key words found in code (56% of 9)",
+            "threshold": 0.6,
+            "verdict": "verified",
+            "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+          },
+          {
+            "name": "Claim check 'keywords' for Tlawng Raft",
+            "raw_value": "key words found in code (71% of 7)",
+            "threshold": 0.6,
+            "verdict": "verified",
+            "source": "share of the claim's key words found in source or test code; chosen by hand on the 12 sample claims, lower values accepted vague matches, higher missed paraphrases"
+          },
+          {
+            "name": "Knowledge points of the answer in turn 1",
+            "raw_value": 1.0,
+            "threshold": "specific >= 4.0, partial >= 1.5",
+            "verdict": "vague",
+            "source": "points needed to call an answer specific; chosen on the persona answers of sample candidate_01, 3 let a README paraphrase through"
+          },
+          {
+            "name": "Knowledge points of the answer in turn 2",
+            "raw_value": 1.0,
+            "threshold": "specific >= 4.0, partial >= 1.5",
+            "verdict": "vague",
+            "source": "points needed to call an answer specific; chosen on the persona answers of sample candidate_01, 3 let a README paraphrase through"
+          },
+          {
+            "name": "Knowledge points of the answer in turn 3",
+            "raw_value": 1.0,
+            "threshold": "specific >= 4.0, partial >= 1.5",
+            "verdict": "vague",
+            "source": "points needed to call an answer specific; chosen on the persona answers of sample candidate_01, 3 let a README paraphrase through"
+          },
+          {
+            "name": "History points for selfchat",
+            "raw_value": 1.0,
+            "threshold": "positive >= 0.75, negative <= -1.00",
+            "verdict": "positive",
+            "source": "history points: at least 0.75 counts as positive (sole author with incremental history = 1.0; a mismatch of resume dates = -0.25 leaves 0.75)"
+          },
+          {
+            "name": "Conversation points for selfchat",
+            "raw_value": -1.05,
+            "threshold": "positive >= 1.25, negative <= -1.25, needs 2 answered questions",
+            "verdict": "neutral",
+            "source": "conversation points at or above 1.25 count as positive: one answer with facts of its commit (1.0) plus a little more"
+          },
+          {
+            "name": "History points for Tlawng Raft",
+            "raw_value": 1.0,
+            "threshold": "positive >= 0.75, negative <= -1.00",
+            "verdict": "positive",
+            "source": "history points: at least 0.75 counts as positive (sole author with incremental history = 1.0; a mismatch of resume dates = -0.25 leaves 0.75)"
+          },
+          {
+            "name": "Conversation points for Tlawng Raft",
+            "raw_value": 0,
+            "threshold": "positive >= 1.25, negative <= -1.25, needs 2 answered questions",
+            "verdict": "none",
+            "source": "conversation points at or above 1.25 count as positive: one answer with facts of its commit (1.0) plus a little more"
+          },
+          {
+            "name": "Code fingerprints of selfchat",
+            "raw_value": 924,
+            "threshold": "at least 40 to be compared with other candidates",
+            "verdict": "comparable",
+            "source": "a project with fewer than 40 fingerprints is too small to compare: tiny programs look alike"
+          },
+          {
+            "name": "Code fingerprints of Tlawng Raft",
+            "raw_value": 1234,
+            "threshold": "at least 40 to be compared with other candidates",
+            "verdict": "comparable",
+            "source": "a project with fewer than 40 fingerprints is too small to compare: tiny programs look alike"
+          }
+        ],
+        "evidence_map": {
+          "selfchat": {
+            "repo": "selfchat",
+            "source_lines": 599,
+            "original_lines": 599,
+            "coverage": 0.1,
+            "answered": 0.0,
+            "files": [
+              {
+                "path": "selfchat/store.py",
+                "lines": 146,
+                "candidate_share": 1.0,
+                "commits": 6,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "selfchat/cli.py",
+                "lines": 139,
+                "candidate_share": 1.0,
+                "commits": 7,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "selfchat/repl.py",
+                "lines": 103,
+                "candidate_share": 1.0,
+                "commits": 2,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "demo.py",
+                "lines": 60,
+                "candidate_share": 1.0,
+                "commits": 1,
+                "heat": 2,
+                "asked": 2,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "selfchat/search.py",
+                "lines": 44,
+                "candidate_share": 1.0,
+                "commits": 1,
+                "heat": 0,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "selfchat/timefmt.py",
+                "lines": 38,
+                "candidate_share": 1.0,
+                "commits": 1,
+                "heat": 0,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "selfchat/message.py",
+                "lines": 33,
+                "candidate_share": 1.0,
+                "commits": 4,
+                "heat": 0,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "selfchat/export.py",
+                "lines": 28,
+                "candidate_share": 1.0,
+                "commits": 1,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "selfchat/__main__.py",
+                "lines": 5,
+                "candidate_share": 1.0,
+                "commits": 1,
+                "heat": 0,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "selfchat/__init__.py",
+                "lines": 3,
+                "candidate_share": 1.0,
+                "commits": 6,
+                "heat": 0,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              }
+            ]
+          },
+          "Tlawng Raft": {
+            "repo": "tlawng-raft",
+            "source_lines": 734,
+            "original_lines": 734,
+            "coverage": 0.0,
+            "answered": 0.0,
+            "files": [
+              {
+                "path": "src/render.js",
+                "lines": 146,
+                "candidate_share": 1.0,
+                "commits": 10,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "scripts/headless.js",
+                "lines": 107,
+                "candidate_share": 1.0,
+                "commits": 3,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "src/world.js",
+                "lines": 105,
+                "candidate_share": 1.0,
+                "commits": 9,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "src/spawner.js",
+                "lines": 84,
+                "candidate_share": 1.0,
+                "commits": 2,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "src/main.js",
+                "lines": 72,
+                "candidate_share": 1.0,
+                "commits": 6,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "src/config.js",
+                "lines": 58,
+                "candidate_share": 1.0,
+                "commits": 9,
+                "heat": 0,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "src/input.js",
+                "lines": 50,
+                "candidate_share": 1.0,
+                "commits": 3,
+                "heat": 0,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "scripts/check.js",
+                "lines": 34,
+                "candidate_share": 1.0,
+                "commits": 1,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "src/rng.js",
+                "lines": 30,
+                "candidate_share": 1.0,
+                "commits": 2,
+                "heat": 0,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "src/storage.js",
+                "lines": 26,
+                "candidate_share": 1.0,
+                "commits": 1,
+                "heat": 1,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              },
+              {
+                "path": "src/collide.js",
+                "lines": 22,
+                "candidate_share": 1.0,
+                "commits": 1,
+                "heat": 0,
+                "asked": 0,
+                "named": 0,
+                "boilerplate": null
+              }
+            ]
+          }
+        },
+        "claim_graph": {
+          "nodes": [
+            {
+              "id": "project:selfchat",
+              "type": "project",
+              "label": "selfchat"
+            },
+            {
+              "id": "claim:selfchat:1",
+              "type": "claim",
+              "project": "selfchat",
+              "label": "Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only the standard library.",
+              "status": "verified",
+              "note": "key words found in code (69% of 13)"
+            },
+            {
+              "id": "source:1",
+              "type": "resume",
+              "label": "Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, u...",
+              "evidence": {
+                "type": "resume",
+                "quote": "Wrote a Python command-line tool for quick notes with tags, word search, pinning and a chat mode, using only the standard library."
+              }
+            },
+            {
+              "id": "source:2",
+              "type": "code",
+              "label": "selfchat/cli.py:123-125",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 123,
+                "end_line": 125
+              }
+            },
+            {
+              "id": "source:3",
+              "type": "code",
+              "label": "selfchat/repl.py:12-14",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/repl.py",
+                "start_line": 12,
+                "end_line": 14
+              }
+            },
+            {
+              "id": "source:4",
+              "type": "code",
+              "label": "demo.py:44-46",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "demo.py",
+                "start_line": 44,
+                "end_line": 46
+              }
+            },
+            {
+              "id": "source:5",
+              "type": "code",
+              "label": "selfchat/export.py:7-9",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/export.py",
+                "start_line": 7,
+                "end_line": 9
+              }
+            },
+            {
+              "id": "source:6",
+              "type": "commit",
+              "label": "commit df10be7d",
+              "evidence": {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "df10be7d65cda8be65c7661bfceda674630ea511"
+              }
+            },
+            {
+              "id": "source:7",
+              "type": "commit",
+              "label": "commit e81881a2",
+              "evidence": {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "e81881a246ec3480e9fa0aff05b3c58ddc0ba4ee"
+              }
+            },
+            {
+              "id": "claim:selfchat:2",
+              "type": "claim",
+              "project": "selfchat",
+              "label": "Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damage older notes.",
+              "status": "verified",
+              "note": "key words found in code (82% of 11)"
+            },
+            {
+              "id": "source:8",
+              "type": "resume",
+              "label": "Notes are stored in an append-only file with one JSON object per line, so a save that is cut off ca...",
+              "evidence": {
+                "type": "resume",
+                "quote": "Notes are stored in an append-only file with one JSON object per line, so a save that is cut off cannot damage older notes."
+              }
+            },
+            {
+              "id": "source:9",
+              "type": "code",
+              "label": "selfchat/store.py:49-51",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/store.py",
+                "start_line": 49,
+                "end_line": 51
+              }
+            },
+            {
+              "id": "source:10",
+              "type": "code",
+              "label": "selfchat/cli.py:85-87",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 85,
+                "end_line": 87
+              }
+            },
+            {
+              "id": "source:11",
+              "type": "code",
+              "label": "selfchat/cli.py:94-96",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 94,
+                "end_line": 96
+              }
+            },
+            {
+              "id": "source:12",
+              "type": "code",
+              "label": "tests/test_timefmt.py:28-30",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_timefmt.py",
+                "start_line": 28,
+                "end_line": 30
+              }
+            },
+            {
+              "id": "source:13",
+              "type": "commit",
+              "label": "commit 34e38f64",
+              "evidence": {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "34e38f6453b7d02323938faf8392b1ba73fa648b"
+              }
+            },
+            {
+              "id": "claim:selfchat:3",
+              "type": "claim",
+              "project": "selfchat",
+              "label": "Wrote 61 unittest tests and added a Markdown export.",
+              "status": "verified",
+              "note": "61 test declarations found (python def test_); key words found in code (100% of 2)"
+            },
+            {
+              "id": "source:14",
+              "type": "resume",
+              "label": "Wrote 61 unittest tests and added a Markdown export.",
+              "evidence": {
+                "type": "resume",
+                "quote": "Wrote 61 unittest tests and added a Markdown export."
+              }
+            },
+            {
+              "id": "source:15",
+              "type": "code",
+              "label": "tests/test_cli.py:25-100",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_cli.py",
+                "start_line": 25,
+                "end_line": 100
+              }
+            },
+            {
+              "id": "source:16",
+              "type": "code",
+              "label": "tests/test_export.py:8-30",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_export.py",
+                "start_line": 8,
+                "end_line": 30
+              }
+            },
+            {
+              "id": "source:17",
+              "type": "code",
+              "label": "tests/test_message.py:7-25",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_message.py",
+                "start_line": 7,
+                "end_line": 25
+              }
+            },
+            {
+              "id": "source:18",
+              "type": "code",
+              "label": "tests/test_repl.py:30-62",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "tests/test_repl.py",
+                "start_line": 30,
+                "end_line": 62
+              }
+            },
+            {
+              "id": "source:19",
+              "type": "build",
+              "label": "Ran 61 tests in 0.051s",
+              "evidence": {
+                "type": "build",
+                "repo": "selfchat",
+                "quote": "Ran 61 tests in 0.051s"
+              }
+            },
+            {
+              "id": "source:20",
+              "type": "code",
+              "label": "selfchat/cli.py:4-6",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "selfchat/cli.py",
+                "start_line": 4,
+                "end_line": 6
+              }
+            },
+            {
+              "id": "source:21",
+              "type": "commit",
+              "label": "commit 86ac9408",
+              "evidence": {
+                "type": "commit",
+                "repo": "selfchat",
+                "commit": "86ac9408bdfb41bc9011626cbbdc5f2544db8885"
+              }
+            },
+            {
+              "id": "project:Tlawng Raft",
+              "type": "project",
+              "label": "Tlawng Raft"
+            },
+            {
+              "id": "claim:Tlawng Raft:1",
+              "type": "claim",
+              "project": "Tlawng Raft",
+              "label": "Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files.",
+              "status": "verified",
+              "note": "no third-party dependency found in manifests or imports; key words found in code (62% of 8)"
+            },
+            {
+              "id": "source:22",
+              "type": "resume",
+              "label": "Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files.",
+              "evidence": {
+                "type": "resume",
+                "quote": "Built a 2D canvas game in plain JavaScript with no libraries, no build step and no image files."
+              }
+            },
+            {
+              "id": "source:23",
+              "type": "code",
+              "label": "package.json:1-12",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "package.json",
+                "start_line": 1,
+                "end_line": 12
+              }
+            },
+            {
+              "id": "source:24",
+              "type": "code",
+              "label": "scripts/check.js:7-7",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/check.js",
+                "start_line": 7,
+                "end_line": 7
+              }
+            },
+            {
+              "id": "source:25",
+              "type": "code",
+              "label": "scripts/headless.js:14-14",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 14,
+                "end_line": 14
+              }
+            },
+            {
+              "id": "source:26",
+              "type": "code",
+              "label": "src/main.js:1-1",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/main.js",
+                "start_line": 1,
+                "end_line": 1
+              }
+            },
+            {
+              "id": "source:27",
+              "type": "code",
+              "label": "index.html:10-12",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 10,
+                "end_line": 12
+              }
+            },
+            {
+              "id": "source:28",
+              "type": "code",
+              "label": "index.html:12-14",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 12,
+                "end_line": 14
+              }
+            },
+            {
+              "id": "source:29",
+              "type": "code",
+              "label": "src/main.js:1-2",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/main.js",
+                "start_line": 1,
+                "end_line": 2
+              }
+            },
+            {
+              "id": "source:30",
+              "type": "code",
+              "label": "scripts/check.js:17-19",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/check.js",
+                "start_line": 17,
+                "end_line": 19
+              }
+            },
+            {
+              "id": "claim:Tlawng Raft:2",
+              "type": "claim",
+              "project": "Tlawng Raft",
+              "label": "Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed from its number.",
+              "status": "verified",
+              "note": "key words found in code (62% of 8)"
+            },
+            {
+              "id": "source:31",
+              "type": "resume",
+              "label": "Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be...",
+              "evidence": {
+                "type": "resume",
+                "quote": "Used a fixed timestep of 1/60 second and a seeded random number generator, so that any river can be replayed from its number."
+              }
+            },
+            {
+              "id": "source:32",
+              "type": "code",
+              "label": "scripts/headless.js:106-107",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 106,
+                "end_line": 107
+              }
+            },
+            {
+              "id": "source:33",
+              "type": "code",
+              "label": "test/rng.test.js:4-6",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/rng.test.js",
+                "start_line": 4,
+                "end_line": 6
+              }
+            },
+            {
+              "id": "source:34",
+              "type": "code",
+              "label": "test/storage.test.js:16-18",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/storage.test.js",
+                "start_line": 16,
+                "end_line": 18
+              }
+            },
+            {
+              "id": "source:35",
+              "type": "commit",
+              "label": "commit 93eaf3eb",
+              "evidence": {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "93eaf3ebf22010b9a55265a2e268a76d0644818d"
+              }
+            },
+            {
+              "id": "claim:Tlawng Raft:3",
+              "type": "claim",
+              "project": "Tlawng Raft",
+              "label": "Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, which I used to tune the difficulty.",
+              "status": "verified",
+              "note": "30 test declarations found (js test()/it()); key words found in code (56% of 9)"
+            },
+            {
+              "id": "source:36",
+              "type": "resume",
+              "label": "Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a br...",
+              "evidence": {
+                "type": "resume",
+                "quote": "Wrote 30 unit tests with the Node.js test runner and a bot that plays the game in Node without a browser, which I used to tune the difficulty."
+              }
+            },
+            {
+              "id": "source:37",
+              "type": "code",
+              "label": "test/collide.test.js:5-35",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/collide.test.js",
+                "start_line": 5,
+                "end_line": 35
+              }
+            },
+            {
+              "id": "source:38",
+              "type": "code",
+              "label": "test/rng.test.js:5-35",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/rng.test.js",
+                "start_line": 5,
+                "end_line": 35
+              }
+            },
+            {
+              "id": "source:39",
+              "type": "code",
+              "label": "test/spawner.test.js:18-83",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/spawner.test.js",
+                "start_line": 18,
+                "end_line": 83
+              }
+            },
+            {
+              "id": "source:40",
+              "type": "code",
+              "label": "test/storage.test.js:13-31",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "test/storage.test.js",
+                "start_line": 13,
+                "end_line": 31
+              }
+            },
+            {
+              "id": "source:41",
+              "type": "build",
+              "label": "# tests 30",
+              "evidence": {
+                "type": "build",
+                "repo": "tlawng-raft",
+                "quote": "# tests 30"
+              }
+            },
+            {
+              "id": "source:42",
+              "type": "code",
+              "label": "package.json:8-10",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "package.json",
+                "start_line": 8,
+                "end_line": 10
+              }
+            },
+            {
+              "id": "source:43",
+              "type": "code",
+              "label": "style.css:16-18",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 16,
+                "end_line": 18
+              }
+            },
+            {
+              "id": "source:44",
+              "type": "code",
+              "label": "scripts/headless.js:74-76",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "scripts/headless.js",
+                "start_line": 74,
+                "end_line": 76
+              }
+            },
+            {
+              "id": "source:45",
+              "type": "commit",
+              "label": "commit 7fca2758",
+              "evidence": {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "7fca27589f04a566822875d17da8e35ccf317892"
+              }
+            },
+            {
+              "id": "claim:Tlawng Raft:4",
+              "type": "claim",
+              "project": "Tlawng Raft",
+              "label": "Added pause, touch controls for phones and a best score that is kept in the browser.",
+              "status": "verified",
+              "note": "key words found in code (71% of 7)"
+            },
+            {
+              "id": "source:46",
+              "type": "resume",
+              "label": "Added pause, touch controls for phones and a best score that is kept in the browser.",
+              "evidence": {
+                "type": "resume",
+                "quote": "Added pause, touch controls for phones and a best score that is kept in the browser."
+              }
+            },
+            {
+              "id": "source:47",
+              "type": "code",
+              "label": "src/storage.js:16-18",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "src/storage.js",
+                "start_line": 16,
+                "end_line": 18
+              }
+            },
+            {
+              "id": "source:48",
+              "type": "code",
+              "label": "index.html:11-13",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "index.html",
+                "start_line": 11,
+                "end_line": 13
+              }
+            },
+            {
+              "id": "source:49",
+              "type": "code",
+              "label": "style.css:17-19",
+              "evidence": {
+                "type": "code",
+                "repo": "tlawng-raft",
+                "path": "style.css",
+                "start_line": 17,
+                "end_line": 19
+              }
+            },
+            {
+              "id": "source:50",
+              "type": "commit",
+              "label": "commit dc8e4104",
+              "evidence": {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "dc8e4104770881875cfac94ea712edaf965a8fd7"
+              }
+            },
+            {
+              "id": "source:51",
+              "type": "commit",
+              "label": "commit 3498f828",
+              "evidence": {
+                "type": "commit",
+                "repo": "tlawng-raft",
+                "commit": "3498f8280c6dc034e371919e6136cbbfe43ad89f"
+              }
+            },
+            {
+              "id": "answer:1",
+              "type": "answer",
+              "project": "selfchat",
+              "label": "Turn 1: Placeholder answer 1. Replace this with what the candidate said.",
+              "status": "vague"
+            },
+            {
+              "id": "source:52",
+              "type": "code",
+              "label": "README.md:1-3",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "README.md",
+                "start_line": 1,
+                "end_line": 3
+              }
+            },
+            {
+              "id": "source:53",
+              "type": "code",
+              "label": "demo.py:1-3",
+              "evidence": {
+                "type": "code",
+                "repo": "selfchat",
+                "path": "demo.py",
+                "start_line": 1,
+                "end_line": 3
+              }
+            },
+            {
+              "id": "source:54",
+              "type": "answer",
+              "label": "answer turn 1",
+              "evidence": {
+                "type": "answer",
+                "turn": 1,
+                "quote": "Placeholder answer 1."
+              }
+            },
+            {
+              "id": "answer:2",
+              "type": "answer",
+              "project": "selfchat",
+              "label": "Turn 2: Placeholder answer 2. Replace this with what the candidate said.",
+              "status": "vague"
+            },
+            {
+              "id": "source:55",
+              "type": "answer",
+              "label": "answer turn 2",
+              "evidence": {
+                "type": "answer",
+                "turn": 2,
+                "quote": "Placeholder answer 2."
+              }
+            },
+            {
+              "id": "answer:3",
+              "type": "answer",
+              "project": "selfchat",
+              "label": "Turn 3: Placeholder answer 3. Replace this with what the candidate said.",
+              "status": "vague"
+            },
+            {
+              "id": "source:56",
+              "type": "answer",
+              "label": "answer turn 3",
+              "evidence": {
+                "type": "answer",
+                "turn": 3,
+                "quote": "Placeholder answer 3."
+              }
+            }
+          ],
+          "edges": [
+            {
+              "from": "project:selfchat",
+              "to": "claim:selfchat:1",
+              "relation": "has claim"
+            },
+            {
+              "from": "claim:selfchat:1",
+              "to": "source:1",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:1",
+              "to": "source:2",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:1",
+              "to": "source:3",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:1",
+              "to": "source:4",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:1",
+              "to": "source:5",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:1",
+              "to": "source:6",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:1",
+              "to": "source:7",
+              "relation": "cites"
+            },
+            {
+              "from": "project:selfchat",
+              "to": "claim:selfchat:2",
+              "relation": "has claim"
+            },
+            {
+              "from": "claim:selfchat:2",
+              "to": "source:8",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:2",
+              "to": "source:9",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:2",
+              "to": "source:10",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:2",
+              "to": "source:11",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:2",
+              "to": "source:12",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:2",
+              "to": "source:6",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:2",
+              "to": "source:13",
+              "relation": "cites"
+            },
+            {
+              "from": "project:selfchat",
+              "to": "claim:selfchat:3",
+              "relation": "has claim"
+            },
+            {
+              "from": "claim:selfchat:3",
+              "to": "source:14",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:3",
+              "to": "source:15",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:3",
+              "to": "source:16",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:3",
+              "to": "source:17",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:3",
+              "to": "source:18",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:3",
+              "to": "source:19",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:3",
+              "to": "source:20",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:selfchat:3",
+              "to": "source:21",
+              "relation": "cites"
+            },
+            {
+              "from": "project:Tlawng Raft",
+              "to": "claim:Tlawng Raft:1",
+              "relation": "has claim"
+            },
+            {
+              "from": "claim:Tlawng Raft:1",
+              "to": "source:22",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:1",
+              "to": "source:23",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:1",
+              "to": "source:24",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:1",
+              "to": "source:25",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:1",
+              "to": "source:26",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:1",
+              "to": "source:27",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:1",
+              "to": "source:28",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:1",
+              "to": "source:29",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:1",
+              "to": "source:30",
+              "relation": "cites"
+            },
+            {
+              "from": "project:Tlawng Raft",
+              "to": "claim:Tlawng Raft:2",
+              "relation": "has claim"
+            },
+            {
+              "from": "claim:Tlawng Raft:2",
+              "to": "source:31",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:2",
+              "to": "source:32",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:2",
+              "to": "source:33",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:2",
+              "to": "source:34",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:2",
+              "to": "source:35",
+              "relation": "cites"
+            },
+            {
+              "from": "project:Tlawng Raft",
+              "to": "claim:Tlawng Raft:3",
+              "relation": "has claim"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:36",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:37",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:38",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:39",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:40",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:41",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:42",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:27",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:43",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:44",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:3",
+              "to": "source:45",
+              "relation": "cites"
+            },
+            {
+              "from": "project:Tlawng Raft",
+              "to": "claim:Tlawng Raft:4",
+              "relation": "has claim"
+            },
+            {
+              "from": "claim:Tlawng Raft:4",
+              "to": "source:46",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:4",
+              "to": "source:47",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:4",
+              "to": "source:48",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:4",
+              "to": "source:43",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:4",
+              "to": "source:49",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:4",
+              "to": "source:50",
+              "relation": "cites"
+            },
+            {
+              "from": "claim:Tlawng Raft:4",
+              "to": "source:51",
+              "relation": "cites"
+            },
+            {
+              "from": "project:selfchat",
+              "to": "answer:1",
+              "relation": "discussed in"
+            },
+            {
+              "from": "answer:1",
+              "to": "source:52",
+              "relation": "cites"
+            },
+            {
+              "from": "answer:1",
+              "to": "source:53",
+              "relation": "cites"
+            },
+            {
+              "from": "answer:1",
+              "to": "source:54",
+              "relation": "cites"
+            },
+            {
+              "from": "project:selfchat",
+              "to": "answer:2",
+              "relation": "discussed in"
+            },
+            {
+              "from": "answer:2",
+              "to": "source:52",
+              "relation": "cites"
+            },
+            {
+              "from": "answer:2",
+              "to": "source:53",
+              "relation": "cites"
+            },
+            {
+              "from": "answer:2",
+              "to": "source:55",
+              "relation": "cites"
+            },
+            {
+              "from": "project:selfchat",
+              "to": "answer:3",
+              "relation": "discussed in"
+            },
+            {
+              "from": "answer:3",
+              "to": "source:13",
+              "relation": "cites"
+            },
+            {
+              "from": "answer:3",
+              "to": "source:56",
+              "relation": "cites"
+            }
+          ]
+        },
+        "consistency": [],
+        "code_index": {
+          "selfchat": {
+            "status": "ready",
+            "definitions": 130,
+            "calls": 513
+          },
+          "Tlawng Raft": {
+            "status": "ready",
+            "definitions": 38,
+            "calls": 369
+          }
+        },
+        "boilerplate": {
+          "selfchat": {
+            "files": {},
+            "scaffolds": {},
+            "total_lines": 599,
+            "boilerplate_lines": 0,
+            "original_lines": 599,
+            "share": 0.0,
+            "flag": false,
+            "by_kind": {}
+          },
+          "Tlawng Raft": {
+            "files": {},
+            "scaffolds": {},
+            "total_lines": 734,
+            "boilerplate_lines": 0,
+            "original_lines": 734,
+            "share": 0.0,
+            "flag": false,
+            "by_kind": {}
+          }
+        },
+        "fingerprints": {
+          "selfchat": {
+            "repo": "selfchat",
+            "k": 8,
+            "w": 4,
+            "n": 924,
+            "hashes": [
+              2151022,
+              7411642,
+              10430640,
+              10454792,
+              14376672,
+              17362967,
+              19248948,
+              22590120,
+              23770668,
+              24188564,
+              25184603,
+              26114011,
+              26368922,
+              27493797,
+              28753425,
+              29568711,
+              31461307,
+              35052567,
+              35696814,
+              38464365,
+              41008015,
+              41848071,
+              46899355,
+              47933580,
+              48901798,
+              51771024,
+              51951238,
+              56391992,
+              56794916,
+              62326996,
+              65890989,
+              66695491,
+              70575197,
+              71223652,
+              71728127,
+              72390475,
+              73829286,
+              76219776,
+              78401276,
+              85371694,
+              85504590,
+              86690662,
+              87927212,
+              88019873,
+              89253437,
+              91657061,
+              91954340,
+              93830099,
+              95212200,
+              97511062,
+              102528501,
+              107063131,
+              107170731,
+              108042955,
+              108171775,
+              115058121,
+              115910904,
+              115955355,
+              119016507,
+              119902263,
+              120691586,
+              123710833,
+              126306772,
+              127194272,
+              129452518,
+              131698031,
+              133628738,
+              135010019,
+              136286233,
+              136769499,
+              143719048,
+              145381339,
+              146565110,
+              147338018,
+              150918447,
+              153297074,
+              153455415,
+              154176010,
+              157578454,
+              159631726,
+              162170130,
+              165504371,
+              166070413,
+              166277162,
+              170061321,
+              171356809,
+              178170212,
+              178347865,
+              182545469,
+              183632833,
+              185672539,
+              185804002,
+              185809746,
+              188209833,
+              188646613,
+              190211111,
+              191800829,
+              193915874,
+              198907395,
+              201602745,
+              202620728,
+              204010415,
+              206253605,
+              212924836,
+              214595868,
+              214626276,
+              215176660,
+              215533168,
+              221486326,
+              223238291,
+              224058561,
+              224356727,
+              224466263,
+              227200952,
+              228558582,
+              228768695,
+              230386836,
+              232244230,
+              232474910,
+              234258596,
+              235293590,
+              235410317,
+              236208827,
+              240923239,
+              241069961,
+              241595141,
+              241736944,
+              244366094,
+              244487179,
+              246533568,
+              250501183,
+              252177076,
+              254766339,
+              257104314,
+              257699873,
+              258089385,
+              259574291,
+              264923942,
+              264970647,
+              265404385,
+              273890223,
+              274437054,
+              274804013,
+              274903219,
+              278563744,
+              282038162,
+              286490841,
+              291886038,
+              291892111,
+              292524294,
+              295632002,
+              296434878,
+              297053252,
+              297744382,
+              299317046,
+              302998101,
+              311431452,
+              311840922,
+              313156661,
+              315084981,
+              317268987,
+              321383208,
+              321443046,
+              322775366,
+              325353332,
+              326724496,
+              326971037,
+              327379306,
+              329582204,
+              330815791,
+              331748716,
+              332479481,
+              335269323,
+              336432626,
+              339691050,
+              344547520,
+              348231551,
+              349804422,
+              352672500,
+              353069980,
+              355715348,
+              356135270,
+              356913607,
+              359516244,
+              362893777,
+              362998037,
+              364213166,
+              364566968,
+              369603830,
+              370208832,
+              372732843,
+              373066973,
+              373922743,
+              375935268,
+              379701491,
+              383106155,
+              386341545,
+              388055998,
+              390965296,
+              392232533,
+              394480063,
+              395080908,
+              396732500,
+              399566433,
+              399963886,
+              400693938,
+              400913072,
+              401460081,
+              403342894,
+              404972316,
+              410099156,
+              411511712,
+              414377728,
+              414479493,
+              417654489,
+              418882429,
+              422694357,
+              423154880,
+              423172846,
+              423295731,
+              423396598,
+              427020434,
+              427254588,
+              427641037,
+              434953311,
+              439088642,
+              441294629,
+              442422349,
+              443147021,
+              443583943,
+              445969799,
+              446522559,
+              446919977,
+              446960369,
+              448672044,
+              448767312,
+              454701640,
+              456561198,
+              466886228,
+              467497605,
+              470071853,
+              470763276,
+              472241225,
+              479687456,
+              480248384,
+              485380049,
+              486524994,
+              488375737,
+              494054939,
+              500895416,
+              505940994,
+              507848556,
+              511849849,
+              512459009,
+              512680607,
+              514225253,
+              515897961,
+              516961936,
+              518143772,
+              519984548,
+              521447095,
+              522657460,
+              523021208,
+              523751414,
+              530061097,
+              530203712,
+              532016556,
+              533477235,
+              536840309,
+              538401520,
+              543989683,
+              544409088,
+              546756808,
+              549966870,
+              550389622,
+              552130699,
+              552246809,
+              552718458,
+              555506134,
+              557648145,
+              558196552,
+              562787772,
+              565842500,
+              565985695,
+              566155813,
+              572707457,
+              576133730,
+              577138589,
+              578325995,
+              581461433,
+              583038467,
+              584845526,
+              585167939,
+              586935790,
+              594871316,
+              597030482,
+              597117999,
+              597660777,
+              599119726,
+              600338525,
+              602412757,
+              602825700,
+              610922454,
+              611644639,
+              612399383,
+              616858821,
+              616982434,
+              617266367,
+              620601744,
+              620917093,
+              621022865,
+              623246698,
+              623638676,
+              624184271,
+              624220077,
+              627084932,
+              628395157,
+              628687903,
+              628698781,
+              630298472,
+              631045587,
+              635003625,
+              638009057,
+              639884703,
+              640044388,
+              641149690,
+              641340049,
+              644200300,
+              645851795,
+              650790075,
+              651205277,
+              651253040,
+              652083294,
+              654182129,
+              656448527,
+              657096667,
+              660527125,
+              660819735,
+              662565134,
+              669027148,
+              673274300,
+              673671811,
+              674804855,
+              676977784,
+              683668209,
+              684339122,
+              686474016,
+              688032928,
+              695244271,
+              701506048,
+              703804896,
+              708184667,
+              709524064,
+              710259294,
+              713463728,
+              714211460,
+              714725319,
+              715075060,
+              717682661,
+              719192357,
+              719854817,
+              721721095,
+              724127937,
+              724539678,
+              726499252,
+              726751010,
+              729112045,
+              729202634,
+              736224084,
+              737115593,
+              739373892,
+              739508374,
+              739811652,
+              742043635,
+              744181427,
+              744919920,
+              745550348,
+              746502017,
+              756725437,
+              758185466,
+              758294036,
+              763088465,
+              766476263,
+              766957852,
+              766967359,
+              767700588,
+              770431028,
+              774850342,
+              778292704,
+              780385886,
+              783058922,
+              784829402,
+              786840483,
+              788631827,
+              791007113,
+              793473444,
+              794000996,
+              795406234,
+              799397315,
+              800841431,
+              802340931,
+              803421640,
+              803747653,
+              806652361,
+              809842367,
+              810955421,
+              811585162,
+              811807401,
+              812713869,
+              814044781,
+              819568059,
+              820447513,
+              823867026,
+              826022561,
+              828537692,
+              830433424,
+              833444034,
+              835000588,
+              835367095,
+              837526021,
+              839475069,
+              841205462,
+              841819398,
+              841910810,
+              843232251,
+              850353575,
+              850788972,
+              852807650,
+              855501837,
+              859609187,
+              861118449,
+              863093138,
+              864736250,
+              867787804,
+              867980156,
+              875117748,
+              875758515,
+              877680197,
+              883742387,
+              885814984,
+              886883520,
+              890380293,
+              891732058,
+              895478532,
+              896677515,
+              897357818,
+              897831483,
+              900008377,
+              902258043,
+              905416538,
+              905481860,
+              906941642,
+              910013042,
+              910946660,
+              916280215,
+              918700310,
+              922143427,
+              928697318,
+              931875798,
+              932837235,
+              936672346,
+              937962491,
+              938656673,
+              940492628,
+              941571866,
+              944065765,
+              949720351,
+              961777166,
+              963151501,
+              963945167,
+              964298388,
+              977003260,
+              981034962,
+              983983682,
+              984796668,
+              987001367,
+              989151135,
+              990586447,
+              991425695,
+              995782302,
+              1001419066,
+              1007746475,
+              1008386800,
+              1015276218,
+              1016306202,
+              1017202651,
+              1020221525,
+              1027022126,
+              1046973845,
+              1047036582,
+              1051315155,
+              1055082260,
+              1056123441,
+              1059463997,
+              1065548845,
+              1067267742,
+              1068750518,
+              1071564077,
+              1071868310,
+              1072152284,
+              1074221439,
+              1077706026,
+              1080791608,
+              1085499700,
+              1086950590,
+              1089548097,
+              1091182977,
+              1092662044,
+              1097974301,
+              1100977516,
+              1103618804,
+              1109971610
+            ],
+            "subjects": [
+              168174951,
+              200356386,
+              852853583,
+              1198785631,
+              1456426598,
+              1499055063,
+              1536135390,
+              2594061769,
+              2861927165,
+              3603123532,
+              3608649143,
+              3645271191
+            ]
+          },
+          "Tlawng Raft": {
+            "repo": "tlawng-raft",
+            "k": 8,
+            "w": 4,
+            "n": 1234,
+            "hashes": [
+              421862,
+              4478592,
+              6516347,
+              8548446,
+              15232905,
+              15550095,
+              19909027,
+              20893253,
+              21731219,
+              23991285,
+              25135340,
+              26198140,
+              27614426,
+              27927258,
+              28345149,
+              31413280,
+              34995881,
+              35052567,
+              35801137,
+              35814834,
+              36648700,
+              37514616,
+              39828094,
+              41914037,
+              42343291,
+              42658996,
+              42946844,
+              43937650,
+              47963124,
+              50874678,
+              51540530,
+              51724654,
+              52199932,
+              54434771,
+              54881548,
+              55240025,
+              57596168,
+              59171496,
+              61293235,
+              61356950,
+              62874141,
+              63404832,
+              63648293,
+              64097529,
+              66121541,
+              68566813,
+              72576529,
+              73149455,
+              75743838,
+              77082818,
+              77710428,
+              79862521,
+              80654494,
+              80874830,
+              81753214,
+              82463327,
+              82711241,
+              83229432,
+              85998956,
+              88321472,
+              90223146,
+              91953166,
+              98981287,
+              101425710,
+              102528501,
+              102733162,
+              103583257,
+              107860879,
+              111708694,
+              114139439,
+              115475406,
+              116489809,
+              116491766,
+              117605391,
+              118011808,
+              119065109,
+              119922664,
+              121629139,
+              123132572,
+              123246576,
+              123725879,
+              124429212,
+              126486485,
+              127024140,
+              128538484,
+              131567703,
+              132340973,
+              132354148,
+              133603302,
+              140183908,
+              140988224,
+              142594698,
+              144266309,
+              145789981,
+              146384304,
+              147296928,
+              150490868,
+              151782757,
+              152069132,
+              153112507,
+              154161128,
+              154739269,
+              155251047,
+              155523769,
+              155650230,
+              156518742,
+              157463955,
+              158047374,
+              159009511,
+              159753989,
+              161670440,
+              162025394,
+              166654279,
+              167485784,
+              167658944,
+              169574788,
+              170455001,
+              170723884,
+              171052640,
+              171224706,
+              171996581,
+              174880379,
+              178170212,
+              179492281,
+              179769261,
+              179781479,
+              180466955,
+              180908241,
+              181523663,
+              182049099,
+              183488686,
+              185175482,
+              185804002,
+              187367706,
+              188687163,
+              189806800,
+              190386168,
+              193429010,
+              194044554,
+              198907395,
+              199534962,
+              201858611,
+              202392801,
+              207269354,
+              207721486,
+              209691589,
+              210951200,
+              211824256,
+              212953432,
+              213307930,
+              214117118,
+              215622333,
+              216497962,
+              217654387,
+              220364316,
+              223450273,
+              228171551,
+              228333477,
+              231836831,
+              234076343,
+              234709878,
+              234793032,
+              235030512,
+              235490208,
+              236105862,
+              237559511,
+              237582622,
+              237734478,
+              237780382,
+              238033142,
+              239980043,
+              240314892,
+              242218265,
+              242535500,
+              243725581,
+              248018661,
+              249176590,
+              249398304,
+              250369494,
+              250919671,
+              251330486,
+              253103291,
+              253181371,
+              253477275,
+              256968796,
+              260356649,
+              260531796,
+              260902236,
+              261452776,
+              262585967,
+              263906293,
+              263956053,
+              264542898,
+              265404385,
+              266875890,
+              268248595,
+              269657260,
+              269691184,
+              270078250,
+              279107694,
+              279993115,
+              286154798,
+              287947853,
+              290708301,
+              293737769,
+              296840361,
+              297281077,
+              298472945,
+              300421201,
+              301029562,
+              301303318,
+              303152113,
+              305148226,
+              305644558,
+              308260723,
+              308287924,
+              308490618,
+              308953184,
+              308988164,
+              310350560,
+              311527654,
+              311715832,
+              313488888,
+              313494397,
+              313500501,
+              313945173,
+              314515409,
+              315424132,
+              320481026,
+              321901611,
+              323696155,
+              324416121,
+              330779000,
+              331031792,
+              335263283,
+              335856971,
+              341146046,
+              341382043,
+              342441588,
+              344922843,
+              345377234,
+              348009506,
+              351843962,
+              353302864,
+              354207570,
+              354803659,
+              356758608,
+              357273443,
+              358053621,
+              362123794,
+              363275565,
+              363279994,
+              364097201,
+              366371548,
+              367787067,
+              368450638,
+              370206514,
+              370343535,
+              375226515,
+              375735051,
+              376112812,
+              376957258,
+              377470395,
+              378933738,
+              379067771,
+              381695119,
+              381707610,
+              385019474,
+              389018888,
+              391399784,
+              391906287,
+              393794187,
+              394341856,
+              394433632,
+              395674762,
+              400284689,
+              402422337,
+              403003375,
+              403335370,
+              403623994,
+              403685534,
+              405675086,
+              406570653,
+              408960941,
+              410585225,
+              410679392,
+              412184276,
+              419504416,
+              419534484,
+              420315070,
+              421493839,
+              423747935,
+              423785545,
+              427115560,
+              428246901,
+              428479376,
+              429343736,
+              430567538,
+              432121800,
+              432234551,
+              432457959,
+              432467003,
+              435349913,
+              435858582,
+              436618445,
+              442026228,
+              444081495,
+              445517792,
+              448802051,
+              449260517,
+              451978178,
+              453958547,
+              454969711,
+              464278302,
+              466271181,
+              466749018,
+              466772573,
+              467845597,
+              469415737,
+              469974962,
+              475391853,
+              477109698,
+              478314280,
+              481169333,
+              481200511,
+              484377476,
+              485379688,
+              488501648,
+              489201071,
+              492044246,
+              493326837,
+              495128082,
+              496566941,
+              496766343,
+              497741820,
+              500757237,
+              501176332,
+              504979311,
+              509095543,
+              510042565,
+              512053635,
+              515358588,
+              516681614,
+              518143772,
+              520197557,
+              520989778,
+              521395595,
+              521666468,
+              521702573,
+              522268588,
+              523339687,
+              527370639,
+              528766082,
+              529629807,
+              530189249,
+              531551144,
+              534407250,
+              535458169,
+              535652184,
+              538163831,
+              538657301,
+              540880535,
+              542742686,
+              543330539,
+              543790620,
+              543882167,
+              544204448,
+              546045559,
+              547010044,
+              553607974,
+              560254589,
+              560504969,
+              561019742,
+              565435381,
+              565800825,
+              567762734,
+              567808504,
+              568309095,
+              568333559,
+              568777303,
+              569548228,
+              570890075,
+              572866534,
+              576733498,
+              580012119,
+              580132671,
+              580736917,
+              580892468,
+              584336242,
+              587239534,
+              592063218,
+              594899216,
+              594985571,
+              596188771,
+              598048586,
+              598833644,
+              600332997,
+              602066120,
+              603527532,
+              607540668,
+              608430671,
+              609738925,
+              615208049,
+              616592251,
+              621424196,
+              628345833,
+              628347902,
+              630014514,
+              630670177,
+              633882163,
+              635198148,
+              636414167,
+              637015403,
+              637209641,
+              640890850,
+              645551444,
+              645710085,
+              646151770,
+              647006130,
+              647825459,
+              648561492,
+              651054928,
+              657564258,
+              657728168,
+              658137482,
+              658843255,
+              659091558,
+              660916493,
+              661514916,
+              661865519,
+              666744120,
+              667358921,
+              669342360,
+              672950189,
+              673990833,
+              676691869,
+              679177992,
+              680909130,
+              681450546,
+              682098035,
+              682276165,
+              685859458,
+              686115260,
+              686335048,
+              687717773,
+              688873473,
+              689148229,
+              689998575,
+              691146845,
+              691271688,
+              692737146,
+              695428629,
+              698465986,
+              699318134,
+              700843731,
+              704405466,
+              706592933,
+              710776159,
+              711752513,
+              712053135,
+              713171245,
+              715911385,
+              719742537,
+              721562214,
+              722393143,
+              722641963,
+              723807425,
+              724793136,
+              729134371,
+              730825659,
+              731319948,
+              733312944,
+              739082263,
+              739380168,
+              739828880,
+              742081087,
+              742212233,
+              748387194,
+              751121225,
+              751252110,
+              752560789,
+              755597113,
+              770121727,
+              772176819,
+              772569173,
+              773960244,
+              774374891,
+              776818422,
+              780247154,
+              781132006,
+              782221891,
+              782735756,
+              783438188,
+              785941991,
+              786669335,
+              788894411,
+              789627899,
+              794994527,
+              795976628,
+              796148541,
+              796765628,
+              799752275,
+              800964373,
+              801339048,
+              801890836,
+              802855470,
+              810144158,
+              811807754,
+              812873989,
+              815576611,
+              816860893,
+              817404972
+            ],
+            "subjects": [
+              70795118,
+              373280830,
+              710684956,
+              769804406,
+              810634872,
+              834470241,
+              971938256,
+              1358100569,
+              1472831742,
+              1579578403,
+              1730976982,
+              2231381560,
+              2720572091,
+              2749011421,
+              3291876580,
+              3341481675,
+              3378153284,
+              3763416341,
+              3919656056
+            ]
+          }
+        },
+        "job_fit_detail": [
+          {
+            "requirement": "SQL: you can write queries with joins, grouping and subqueries against a relational database, and explain what a query returns.",
+            "priority": "must",
+            "level": null
+          },
+          {
+            "requirement": "Python: you can write clear, tested scripts that read, transform and write data files such as CSV and JSON.",
+            "priority": "must",
+            "level": null
+          },
+          {
+            "requirement": "ETL pipelines: you understand the extract, transform and load steps and how a pipeline should behave when it is run again after a failure.",
+            "priority": "must",
+            "level": null
+          },
+          {
+            "requirement": "Data quality: you can design checks for missing values, duplicates and wrong types, and decide what should happen when a check fails.",
+            "priority": "must",
+            "level": null
+          },
+          {
+            "requirement": "Experience with a relational database such as PostgreSQL or SQLite in a project of your own, including designing the tables.",
+            "priority": "must",
+            "level": null
+          },
+          {
+            "requirement": "Experience with scheduling or automating jobs, for example with cron or a workflow tool.",
+            "priority": "must",
+            "level": null
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.143018
+    }
+  ],
+  "run_warnings": []
+}
