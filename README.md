@@ -326,6 +326,33 @@ copilot
 ai_only
 ```
 
+### Run the self-contained notebook locally
+
+The notebook carries the complete `interviewer/` package inside it as a base64-encoded ZIP.
+Rebuild it after changing the package:
+
+```bash
+cd submission
+python tools/make_notebook.py
+```
+
+Then run every notebook code cell through the starter-kit harness:
+
+```powershell
+$env:STARTER_KIT_DIR='C:\Users\Dell\Desktop\ai-interviewer-hack\AI-interviewer-starter-kit\starter-kit'
+cd submission
+python tools/run_notebook.py
+```
+
+The setup cell should load the embedded package, and the final harness result should show:
+
+```text
+No problems found in the replies.
+Exit code: 0
+```
+
+The local notebook run was verified with candidate_01 in copilot mode. The run output is saved under `submission/runs/`.
+
 ### Run tests
 
 ```bash
@@ -357,6 +384,7 @@ This runs 8 personas × 9 extra candidates × 2 modes and writes the saved evalu
 | [`submission/candidates_extra/`](submission/candidates_extra/) | Nine additional test candidates |
 | [`submission/doc/`](submission/doc/) | Architecture, heuristics, latency, findings, and test results |
 | [`submission/notebook/`](submission/notebook/) | Kaggle / Colab notebook and upload instructions |
+| [`submission/runs/`](submission/runs/) | Trackable starter-kit harness run outputs and validation evidence |
 | [`submission/SOLUTION.md`](submission/SOLUTION.md) | Detailed solution document |
 | [`submission/RESEARCH.md`](submission/RESEARCH.md) | Research and design rationale |
 | [`AI-interviewer-starter-kit/`](AI-interviewer-starter-kit/) | Original starter kit, harness, schemas, examples, and sample candidates |
@@ -369,6 +397,8 @@ This runs 8 personas × 9 extra candidates × 2 modes and writes the saved evalu
 - **139 local tests passed**
 - **144 scripted interviews** across 8 personas × 9 extra candidates × 2 modes
 - Copilot, AI-only, and ranking notebook harness runs passed locally
+- The self-contained notebook package was rebuilt and executed locally through `tools/run_notebook.py`
+- The local notebook harness run finished with `No problems found in the replies` and `Exit code: 0`
 - Evidence audit tools recheck quotes and code references
 - Fairness variants test style-equivalent answers and irrelevant identity changes
 - Reproducibility tests compare identical interviews

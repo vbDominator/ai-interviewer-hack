@@ -1,4 +1,7 @@
-runs/
+# Harness run outputs are intentionally trackable so they can be shared on GitHub.
+# Nested repository directories inside run data are ignored to avoid embedded Git
+# repositories becoming gitlinks or submodule-like entries.
+runs/**/data/repos/*/
 __pycache__/
 *.pyc
 .venv/
