@@ -409,24 +409,6 @@ This runs 8 personas × 9 extra candidates × 2 modes and writes the saved evalu
 
 These checks find regressions and predictable failure modes, but they do not establish real-world hiring accuracy or adverse impact.
 
----
-
-## ⚠️ Honest Limitations
-
-- The lexical judge may miss correct paraphrases and nuanced design reasoning.
-- A prepared candidate who studied a copied project and its diffs may supply plausible commit facts.
-- Git history is not an identity credential.
-- A staged history can resemble normal development.
-- An honest squash can resemble a bulk import.
-- A missing repository keeps the overall verdict Inconclusive.
-- The job parser may miss indirect or unusually formatted requirements.
-- Complex questions with several intents are difficult to classify.
-- The shared Colab link and hosted run remain pending.
-
-The report is therefore an **evidence-organizing aid with explicit uncertainty**, not definitive proof of authorship.
-
----
-
 ## 🔮 What I Would Improve Next
 
 1. Improve semantic answer and question-intent judgment.
